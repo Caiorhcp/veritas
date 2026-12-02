@@ -18,7 +18,7 @@ export const LINKS = {
   graphify: "https://github.com/Graphify-Labs/graphify",
   graphifyAuthor: "https://github.com/Graphify-Labs",
   stjoseph: "https://stjosephworks.org",
-  pro: "https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile",
+  pro: "https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent",
 };
 
 /** Arquivo do repositório no GitHub (caminho a partir da raiz). */

@@ -12,7 +12,7 @@ consulta caber em um arquivo. Se uma mudar, mude a outra no mesmo PR — a
 auditoria confere as duas (`auditoria.md`, passo 2).
 
 A coluna "Usada em" cita também as skills de stack, que estão no Veritas Pro
-(https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile).
+(https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent).
 
 ## Backend
 

@@ -11,7 +11,7 @@ como testar.
 
 Convenções por stack (Next.js, Vite, NestJS, Django, React Native, Python,
 Bun + Hono) e de design, blueprints de produção e módulos de especialista
-estão no **[Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile)** (US$ 5, pagamento único).
+estão no **[Veritas Pro](https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent)** (US$ 5, pagamento único).
 
 Guia de uso: [`docs/COMO-USAR.md`](docs/COMO-USAR.md).
 
@@ -99,7 +99,7 @@ lgpd-skills) estão em [`docs/FERRAMENTAS.md`](docs/FERRAMENTAS.md).
 
 ## Inspiração
 
-O módulo de design do [Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile) foi inspirado pelas skills de
+O módulo de design do [Veritas Pro](https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent) foi inspirado pelas skills de
 design do [Taste Skill](https://github.com/Leonxlnx/taste-skill) (Leonxlnx,
 MIT) e pela `web-design-guidelines`, da Vercel
 ([vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)),

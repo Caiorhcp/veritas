@@ -57,7 +57,7 @@ esta tabela:
 | `executar-tasks` | pegar o próximo card com a etiqueta `agente`, trabalhar e abrir o PR | só por `/` ou agendamento |
 | `ambiente` | conferir e ajustar as ferramentas da máquina (Veritas, Firecrawl, Headroom, claude-mem) ao padrão da casa | só por `/` |
 
-Convenções por stack (Next.js, Vite, NestJS, Django, React Native, Python, Bun + Hono) e de design: disponível no Veritas Pro — https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile
+Convenções por stack (Next.js, Vite, NestJS, Django, React Native, Python, Bun + Hono) e de design: disponível no Veritas Pro — https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent
 
 Termine dizendo que as seis primeiras entram sozinhas quando o assunto aparece;
 as cinco últimas só quando a pessoa chama (a `executar-tasks` também por

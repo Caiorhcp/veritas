@@ -21,7 +21,7 @@ existente.
 
 As convenções por stack (Django, Next.js, Vite, NestJS, React Native, Python,
 Bun + Hono) e de design, os blueprints de produção e os módulos de especialista
-estão no [Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile) (US$ 5, pagamento único).
+estão no [Veritas Pro](https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent) (US$ 5, pagamento único).
 
 ---
 
@@ -186,7 +186,7 @@ quatro.
 
 ### A minha stack não está aqui
 
-As convenções por stack estão no [Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile). Se a sua faz falta
+As convenções por stack estão no [Veritas Pro](https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent). Se a sua faz falta
 lá também, abra uma issue.
 
 ---

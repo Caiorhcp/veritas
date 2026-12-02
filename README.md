@@ -2,7 +2,7 @@
 
 O essencial de engenharia para agentes de código, em português e grátis: princípios, LGPD, projeto existente, mapa do código e doc oficial, com Ponytail e Graphify juntos. O assistente de IA lê antes de escrever código.
 
-As convenções por stack e de design, os blueprints de produção e os módulos de especialista estão no **[Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile)** (US$ 5, pagamento único).
+As convenções por stack e de design, os blueprints de produção e os módulos de especialista estão no **[Veritas Pro](https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent)** (US$ 5, pagamento único).
 
 Este repositório tem quatro partes:
 
@@ -46,7 +46,7 @@ Achou uma regra errada ou faltando? Abra uma issue ou um PR. As skills ficam em 
 
 ## English
 
-Veritas is a free set of essential engineering skills (written in Portuguese) that live inside your project so any AI coding assistant reads them before writing code. Stack and design conventions, production blueprints and specialist modules are in [Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile) (US$ 5, one-time). It ships as a Claude Code plugin and as a CLI (`npm create veritas@latest`). Docs: see `site/`.
+Veritas is a free set of essential engineering skills (written in Portuguese) that live inside your project so any AI coding assistant reads them before writing code. Stack and design conventions, production blueprints and specialist modules are in [Veritas Pro](https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent) (US$ 5, one-time). It ships as a Claude Code plugin and as a CLI (`npm create veritas@latest`). Docs: see `site/`.
 
 ## Créditos
 

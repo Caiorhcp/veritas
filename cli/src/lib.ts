@@ -8,7 +8,7 @@ export const TEMPLATES_DIR = join(PKG_ROOT, 'templates');
 export const VERSION: string = JSON.parse(readFileSync(join(PKG_ROOT, 'package.json'), 'utf8')).version;
 
 export const GENERAL = ['principios', 'lgpd'];
-export const PRO_URL = 'https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile';
+export const PRO_URL = 'https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent';
 
 export interface Skill {
   name: string;

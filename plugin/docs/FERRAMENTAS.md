@@ -216,7 +216,7 @@ React Native, view transitions, revisão de UI e deploy na Vercel.
 ponytail, não são copiadas para dentro do banco: cada um instala do original.
 As convenções de stack e de design que decidem quando cada uma entra e quem
 vence estão no Veritas Pro
-(https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile).
+(https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent).
 
 **Como instalar.** No Cowork, cada skill vem como `.skill` e se instala com
 "Save skill". No Claude Code:

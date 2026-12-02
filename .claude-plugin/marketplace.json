@@ -9,7 +9,7 @@
     {
       "name": "veritas",
       "source": "./plugin",
-      "description": "Skills essenciais grátis: princípios, LGPD, projeto existente, mapa do código, docs oficiais. Instala junto o Ponytail e o Graphify. Convenções por stack e de design, blueprints de produção e módulos de especialista: Veritas Pro (https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile)."
+      "description": "Skills essenciais grátis: princípios, LGPD, projeto existente, mapa do código, docs oficiais. Instala junto o Ponytail e o Graphify. Convenções por stack e de design, blueprints de produção e módulos de especialista: Veritas Pro (https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent)."
     },
     {
       "name": "ponytail",

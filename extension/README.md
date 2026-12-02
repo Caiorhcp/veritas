@@ -2,7 +2,7 @@
 
 As convenções de engenharia do [Veritas](https://veritasdev.vercel.app) dentro do seu projeto, escritas no formato que cada assistente de IA lê: Cursor, GitHub Copilot, Windsurf, Cline, Roo Code, Continue, Claude Code, Codex e Gemini CLI. Funciona no VS Code e nos editores baseados nele (Cursor, Windsurf, VSCodium, Trae).
 
-As convenções grátis são em português: as essenciais (princípios, LGPD, projeto existente, mapa do código, docs oficiais). As convenções por stack e de design e os blueprints de produção completos estão no [Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile).
+As convenções grátis são em português: as essenciais (princípios, LGPD, projeto existente, mapa do código, docs oficiais). As convenções por stack e de design e os blueprints de produção completos estão no [Veritas Pro](https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent).
 
 ## O que faz
 
@@ -87,6 +87,6 @@ Veritas puts its free essential engineering conventions (written in Portuguese) 
 - **Conventions panel**, **search**, **new project** (vite or nextjs template) and **Graphify** integration (code-only graph by default; documents only when you choose; never installs anything silently).
 - **Privacy**: no telemetry, nothing is sent anywhere.
 
-Stack and design conventions and full production blueprints are in [Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile).
+Stack and design conventions and full production blueprints are in [Veritas Pro](https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent).
 
 License: MIT.

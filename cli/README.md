@@ -2,7 +2,7 @@
 
 Cria um projeto que já funciona, com as convenções essenciais do Veritas (princípios, LGPD,
 projeto existente) escritas dentro dele. Convenções por stack e de design, e os blueprints
-de produção completos, estão no [Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile).
+de produção completos, estão no [Veritas Pro](https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent).
 Qualquer assistente de IA que abrir o repositório (Claude Code, Codex, Cursor, Copilot)
 lê o `AGENTS.md` ou o `CLAUDE.md`, que aponta para `.veritas/INDEX.md`.
 
@@ -83,6 +83,6 @@ your existing `AGENTS.md`/`CLAUDE.md` content. Every prompt has a flag (`--stack
 `--skills`, `--yes`, `--no-install`, `--dir`, `--lang en`); in a non-interactive terminal
 a missing answer is an error naming the flag. The conventions themselves are in
 Portuguese. Stack and design conventions and full blueprints are in
-[Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile).
+[Veritas Pro](https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent).
 
 MIT © Caio Gonçalves
