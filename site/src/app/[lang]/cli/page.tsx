@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Command } from "@/components/Command";
+import { CliDemo } from "@/components/demos/CliDemo";
+import { PageDemo } from "@/components/PageDemo";
 import { PackageCommand } from "@/components/PackageCommand";
 import { PageHead } from "@/components/PageHead";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -20,6 +22,7 @@ export default async function CliPage({ params }: PageProps<"/[lang]/cli">) {
   const lang = await resolveLocale(params);
   const d = getDictionary(lang);
   const c = d.cli;
+  const labels = { play: d.landing.demos.play, pause: d.landing.demos.pause, replay: d.landing.demos.replay };
   return (
     <>
       <PageHead title="create-veritas" lead={c.lead}>
@@ -27,6 +30,9 @@ export default async function CliPage({ params }: PageProps<"/[lang]/cli">) {
           <PackageCommand copy={d.copy} label={c.title} />
         </div>
       </PageHead>
+      <PageDemo title={d.landing.demos.cli.title} text={d.landing.demos.cli.text}>
+        <CliDemo d={d.landing.demos.cli} labels={labels} />
+      </PageDemo>
 
       <section aria-labelledby="comandos" className="bg-surface">
         <div className="mx-auto grid max-w-[90rem] gap-10 px-4 py-24 sm:px-8 sm:py-32 md:grid-cols-12">

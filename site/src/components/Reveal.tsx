@@ -1,27 +1,28 @@
 "use client";
 
-import { motion, type Variants } from "motion/react";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 
-const group: Variants = { hidden: {}, shown: { transition: { staggerChildren: 0.08 } } };
-const child: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  shown: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
-};
-
-/** Contêiner que faz os filhos <RevealItem> entrarem em sequência quando chegam na tela. */
+/** Os filhos diretos entram em sequência quando o bloco chega na tela (CSS em globals.css, [data-reveal]). Sem JS, tudo já aparece. */
 export function Reveal({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      el.classList.add("in");
+      io.disconnect();
+    }, { rootMargin: "0px 0px -10% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <motion.div className={className} variants={group} initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.15 }}>
+    <div ref={ref} data-reveal className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
 export function RevealItem({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <motion.div className={className} variants={child}>
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }

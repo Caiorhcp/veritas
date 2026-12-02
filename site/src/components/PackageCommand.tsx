@@ -24,7 +24,7 @@ export function PackageCommand({ args = "my-app", copy, label }: { args?: string
             role="tab"
             aria-selected={m === pm}
             onClick={() => setPm(m)}
-            className={`tab-cut px-4 pt-1.5 pb-1 text-small pointer-coarse:min-h-11 font-medium transition-[background-color,color,transform] active:scale-95 ${
+            className={`px-4 pt-1.5 pb-1 text-small pointer-coarse:min-h-11 font-medium transition-[background-color,color,transform] active:scale-95 ${
               m === pm ? "bg-surface text-ink" : "text-soft hover:text-ink"
             }`}
           >

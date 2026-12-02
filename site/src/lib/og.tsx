@@ -1,26 +1,36 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { MARK_PATH } from "@/components/Logo";
+import { isPoint, MARK_BLOCKS } from "@/components/Logo";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-/** Imagem de compartilhamento: campo vermelho, a marca e o título. */
-export function ogImage(title: string, kicker: string, footer = "github.com/Caiorhcp/veritas") {
+// Instâncias estáticas do Archivo (o Satori não lê fonte variável), recortadas para latim
+const font = (file: string) => readFile(join(process.cwd(), "src/lib/fonts", file));
+
+/** Imagem de compartilhamento: grafite, os sete módulos e o título em Archivo expandido. */
+export async function ogImage(title: string, kicker: string, footer = "github.com/Caiorhcp/veritas") {
+  const [display, text] = await Promise.all([font("archivo-expanded-800.ttf"), font("archivo-500.ttf")]);
+  const k = 2.2;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#0c111d", color: "#e3e9f5", padding: "72px 80px" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 30 }}>
-          <svg width="44" height="44" viewBox="0 0 32 32">
-            <path d={MARK_PATH} fill="#9dbcff" />
-          </svg>
-          <span>{kicker}</span>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#0e100f", color: "#efeee8", padding: "64px 80px", fontFamily: "Archivo" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+          <div style={{ display: "flex", position: "relative", width: 39 * k, height: 31 * k }}>
+            {MARK_BLOCKS.map((b) => (
+              <div key={b.join()} style={{ position: "absolute", left: b[0] * 8 * k, top: b[1] * 8 * k, width: 7 * k, height: 7 * k, background: isPoint(b) ? "#ff5c26" : "#efeee8" }} />
+            ))}
+          </div>
+          <span style={{ fontFamily: "ArchivoX", fontSize: 40, letterSpacing: 1 }}>VERITAS</span>
+          <span style={{ fontSize: 26, color: "#a7aba3", marginLeft: 12 }}>{kicker.replace(/^veritas · /i, "")}</span>
         </div>
-        <div style={{ display: "flex", fontSize: title.length > 90 ? 56 : title.length > 40 ? 72 : 104, fontWeight: 700, lineHeight: 1, letterSpacing: -3, maxWidth: 1040 }}>{title}</div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: 26, color: "#a9b7d6" }}>
+        <div style={{ display: "flex", fontFamily: "ArchivoX", fontSize: title.length > 90 ? 48 : title.length > 40 ? 60 : 88, lineHeight: 1.02, letterSpacing: -2, maxWidth: 1040 }}>{title}</div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 26, color: "#a7aba3" }}>
           <span>{footer}</span>
-          <span style={{ display: "flex", width: 120, height: 40, background: "#9dbcff", clipPath: "polygon(0 0, 40% 0, 50% 45%, 60% 0, 100% 0, 100% 100%, 0 100%)" }} />
+          <div style={{ display: "flex", width: 28, height: 28, background: "#ff5c26" }} />
         </div>
       </div>
     ),
-    OG_SIZE,
+    { ...OG_SIZE, fonts: [{ name: "ArchivoX", data: display, weight: 800 }, { name: "Archivo", data: text, weight: 500 }] },
   );
 }

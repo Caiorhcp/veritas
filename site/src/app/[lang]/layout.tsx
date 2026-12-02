@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google"; // taste-skill-ignore: mono só em código
+import { Archivo, Geist_Mono, Instrument_Sans } from "next/font/google"; // taste-skill-ignore: mono só em código
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LanguageFloat } from "@/components/LanguageFloat";
@@ -10,10 +10,12 @@ import { absolute, LINKS, SITE } from "@/lib/site";
 import "../globals.css";
 import { localeParams, resolveLocale } from "./params";
 
-const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
-// só para blocos de código e comandos de terminal
-const mono = JetBrains_Mono( // taste-skill-ignore
-  { subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+// Archivo expandido (wdth 125) nos títulos e na marca; Instrument Sans no texto
+const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-text", display: "swap" });
+// só para blocos de código e para as demos de terminal e editor
+const mono = Geist_Mono( // taste-skill-ignore
+  { subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const dynamicParams = false;
 export const generateStaticParams = localeParams;
@@ -37,13 +39,13 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eef2f9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c111d" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f4f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e100f" },
   ],
 };
 
 // Aplica o tema salvo antes da primeira pintura, sem piscar
-const THEME_SCRIPT = `try{var t=localStorage.getItem("tema");if(!t)t="dark";document.documentElement.dataset.theme=t}catch(e){}`;
+const THEME_SCRIPT = `try{var t=localStorage.getItem("tema");if(!t)t="dark";document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")`;
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const lang = await resolveLocale(params);
@@ -61,7 +63,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   };
 
   return (
-    <html lang={HTML_LANG[lang]} data-theme="dark" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
+    <html lang={HTML_LANG[lang]} data-theme="dark" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

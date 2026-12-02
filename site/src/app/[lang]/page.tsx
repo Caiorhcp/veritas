@@ -1,65 +1,43 @@
-import { Contribute } from "@/components/home/Contribute";
-import { FlagsShowcase } from "@/components/home/FlagsShowcase";
-import { GeneralSheet, type SheetItem } from "@/components/home/GeneralSheet";
+import { ChatDemo } from "@/components/demos/ChatDemo";
+import { CliDemo } from "@/components/demos/CliDemo";
+import { EditorDemo } from "@/components/demos/EditorDemo";
+import { ProDemo } from "@/components/demos/ProDemo";
+import { Credits } from "@/components/home/Credits";
+import { DemoStage } from "@/components/home/DemoStage";
 import { Hero } from "@/components/home/Hero";
-import { ProSection } from "@/components/home/ProSection";
-import { HowItWorks } from "@/components/home/HowItWorks";
-import { Network, Puzzle, Search } from "lucide-react";
-import { PonytailSection } from "@/components/home/PonytailSection";
-import { LINKS } from "@/lib/site";
+import { How } from "@/components/home/How";
+import { ProCta } from "@/components/home/ProCta";
+import { Split } from "@/components/home/Split";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getSkill, headings } from "@/lib/skills";
+import { getSkill } from "@/lib/skills";
 import { GENERAL_ORDER } from "@/lib/stacks";
 import { resolveLocale } from "./params";
-
-// "Conferida contra" das skills gerais, como no README do plugin
-const CHECKED: Record<string, string> = { lgpd: "Lei 13.709/2018", "docs-oficiais": "Firecrawl 1.24.4" };
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const lang = await resolveLocale(params);
   const d = getDictionary(lang);
-  const items: SheetItem[] = GENERAL_ORDER.flatMap((name) => {
-    const skill = getSkill(name);
-    if (!skill) return [];
-    return [
-      {
-        name,
-        href: `/${lang}/skills/${name}`,
-        line: d.home.general.items[name] ?? skill.description,
-        checked: CHECKED[name] ?? d.home.stacks.authored,
-        group: skill.manual ? "manual" : skill.scope === "processo" ? "processo" : "geral",
-        sections: headings(skill.body).filter((h) => h.depth === 2).map((h) => h.text),
-      },
-    ];
-  });
+  const l = d.landing;
+  const skills = GENERAL_ORDER.filter((name) => getSkill(name)).map((name) => ({ name, href: `/${lang}/skills/${name}` }));
+  const labels = { play: l.demos.play, pause: l.demos.pause, replay: l.demos.replay };
+  const demo = (key: "chat" | "cli" | "pro" | "editor") =>
+    key === "chat" ? <ChatDemo d={l.demos.chat} labels={labels} />
+    : key === "cli" ? <CliDemo d={l.demos.cli} labels={labels} />
+    : key === "pro" ? <ProDemo d={l.demos.pro} modules={l.split.modules} labels={labels} />
+    : <EditorDemo d={l.demos.editor} labels={labels} />;
+  const items = (["chat", "cli", "pro", "editor"] as const).map((k) => ({ id: `demo-${k}`, title: l.demos[k].title, text: l.demos[k].text, demo: demo(k), demoMobile: demo(k) }));
 
   return (
     <>
       <Hero lang={lang} d={d} />
-      <HowItWorks d={d.home.two} how={d.home.how} />
-      <ProSection lang={lang} d={d.pro} />
-      <FlagsShowcase lang={lang} d={d.home.flags} copy={d.copy} />
-      <PonytailSection
-        id="ponytail"
-        d={d.home.ponytail}
-        copy={d.copy}
-        cmd="/plugin install ponytail@veritas"
-        tint="var(--mint)"
-        repo={LINKS.ponytail}
-        author={{ href: LINKS.ponytailAuthor, label: "@DietrichGebert" }}
-      />
-      <PonytailSection
-        id="graphify"
-        d={d.home.graphify}
-        copy={d.copy}
-        cmd="/graphify ."
-        tint="var(--sky)"
-        repo={LINKS.graphify}
-        author={{ href: LINKS.graphifyAuthor, label: "@Graphify-Labs" }}
-        icons={[Network, Puzzle, Search]}
-      />
-      <GeneralSheet items={items} d={d.home.general} />
-      <Contribute d={d.home.contribute} />
+      <Split d={l.split} pro={d.pro} skills={skills} />
+      <How d={l.how} />
+      <section aria-labelledby="demos" className="mx-auto max-w-[90rem] px-4 pt-32 sm:px-8 lg:pt-48">
+        <h2 id="demos" className="text-head">{l.demos.heading}</h2>
+        <p className="mt-5 max-w-[52ch] text-lead text-soft">{l.demos.lead}</p>
+        <DemoStage items={items} />
+      </section>
+      <Credits d={l.credits} home={d.home} footer={d.footer} />
+      <ProCta d={l.cta} pro={d.pro} />
     </>
   );
 }

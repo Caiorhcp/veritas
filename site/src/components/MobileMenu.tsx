@@ -45,11 +45,11 @@ export function MobileMenu({ links, label }: { links: Item[]; label: string }) {
       >
         {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
       </button>
-      <nav id="menu-celular" aria-label={label} hidden={!open} className="absolute inset-x-0 top-full border-b border-line bg-ground px-2 pb-3">
+      <nav id="menu-celular" aria-label={label} hidden={!open} className="absolute inset-x-0 top-full bg-ground px-2 pb-3 shadow-lg">
         <ul>
           {links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} aria-current={pathname === l.href ? "page" : undefined} className="block px-3 py-3 font-medium hover:bg-surface aria-[current=page]:bg-surface">
+              <Link href={l.href} aria-current={pathname === l.href ? "page" : undefined} className="block px-3 py-3 font-medium hover:bg-surface aria-[current=page]:bg-surface aria-[current=page]:shadow-[inset_4px_0_0_var(--accent)]">
                 {l.label}
               </Link>
             </li>

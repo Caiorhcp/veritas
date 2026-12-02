@@ -54,7 +54,7 @@ export default async function StartPage({ params }: PageProps<"/[lang]/comecar">
               <Command key={cmd} cmd={cmd} copy={d.copy} />
             ))}
           </div>
-          <a href={LINKS.repo} className="tab-cut mt-10 inline-block bg-accent px-6 py-3 font-bold text-on-accent transition-[background-color,transform] hover:bg-accent-hover active:scale-95">
+          <a href={LINKS.repo} className="mt-10 inline-block bg-accent px-6 py-3 font-bold text-on-accent transition-[background-color,transform] hover:bg-accent-hover active:scale-95">
             {s.openPr}
           </a>
         </div>

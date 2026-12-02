@@ -2,6 +2,9 @@ import { Check, Minus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BuyButton, ProModules } from "@/components/home/ProSection";
+import { ProDemo } from "@/components/demos/ProDemo";
+import { ProBadge } from "@/components/Logo";
+import { PageDemo } from "@/components/PageDemo";
 import { PageHead } from "@/components/PageHead";
 import { Reveal } from "@/components/Reveal";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -16,13 +19,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/pro">): Pr
 
 export default async function ProPage({ params }: PageProps<"/[lang]/pro">) {
   const lang = await resolveLocale(params);
-  const p = getDictionary(lang).pro;
+  const d = getDictionary(lang);
+  const p = d.pro;
+  const labels = { play: d.landing.demos.play, pause: d.landing.demos.pause, replay: d.landing.demos.replay };
   const mark = (on: boolean | string) =>
-    typeof on === "string" ? <span className="text-small text-soft">{on}</span> : on ? <Check size={20} aria-label={p.yes} className="mx-auto text-mint" /> : <Minus size={20} aria-label={p.no} className="mx-auto text-soft" />;
+    typeof on === "string" ? <span className="text-small text-soft">{on}</span> : on ? <Check size={20} aria-label={p.yes} className="mx-auto text-accent" /> : <Minus size={20} aria-label={p.no} className="mx-auto text-soft" />;
 
   return (
     <>
-      <PageHead title={p.title} lead={p.lead}>
+      <PageHead title={<span className="flex flex-wrap items-center gap-x-[0.25em]">Veritas <ProBadge className="text-[0.55em]" /></span>} lead={p.lead}>
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
           <BuyButton d={p} />
           <span className="text-lead font-semibold">
@@ -31,20 +36,23 @@ export default async function ProPage({ params }: PageProps<"/[lang]/pro">) {
         </div>
         <p className="mt-6 max-w-[60ch] text-small text-soft">{p.worksWith}</p>
       </PageHead>
+      <PageDemo title={d.landing.demos.pro.title} text={d.landing.demos.pro.text}>
+        <ProDemo d={d.landing.demos.pro} modules={d.landing.split.modules} labels={labels} />
+      </PageDemo>
 
-      <section aria-labelledby="modulos" className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
+      <section aria-labelledby="modulos" className="mx-auto max-w-[90rem] px-4 pb-24 sm:px-8">
         <h2 id="modulos" className="text-head">{p.modulesHeading}</h2>
         <Reveal className="mt-10">
           <ProModules d={p} />
         </Reveal>
       </section>
 
-      <section aria-labelledby="comparar" className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
+      <section aria-labelledby="comparar" className="mx-auto max-w-[90rem] px-4 pb-24 sm:px-8">
         <h2 id="comparar" className="text-head">{p.compareHeading}</h2>
         <p className="mt-5 max-w-[60ch] text-lead text-soft">{p.compareLead}</p>
-        <div className="mt-10 overflow-hidden rounded-2xl border border-line">
+        <div className="mt-10 overflow-hidden bg-surface">
           <table className="w-full table-fixed border-collapse text-left">
-            <thead className="bg-surface">
+            <thead className="bg-field text-on-field">
               <tr>
                 <th scope="col" className="p-4 font-semibold">{p.colFeature}</th>
                 <th scope="col" className="w-20 p-4 text-center font-semibold sm:w-32">{p.colFree}</th>
@@ -53,7 +61,7 @@ export default async function ProPage({ params }: PageProps<"/[lang]/pro">) {
             </thead>
             <tbody>
               {p.rows.map((r) => (
-                <tr key={r.label} className="border-t border-line">
+                <tr key={r.label} className="even:bg-sunken/50">
                   <th scope="row" className="p-4 font-normal break-words">{r.label}</th>
                   <td className="p-4">{mark(r.free)}</td>
                   <td className="p-4">{mark(r.pro)}</td>

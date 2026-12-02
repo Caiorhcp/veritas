@@ -1,6 +1,8 @@
 import { Download, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { Command } from "@/components/Command";
+import { EditorDemo } from "@/components/demos/EditorDemo";
+import { PageDemo } from "@/components/PageDemo";
 import { PageHead } from "@/components/PageHead";
 import { HTML_LANG } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -20,6 +22,7 @@ export default async function ExtensionPage({ params }: PageProps<"/[lang]/exten
   const lang = await resolveLocale(params);
   const d = getDictionary(lang);
   const e = d.extension;
+  const labels = { play: d.landing.demos.play, pause: d.landing.demos.pause, replay: d.landing.demos.replay };
   const size = `${new Intl.NumberFormat(HTML_LANG[lang], { maximumFractionDigits: 0 }).format(vsix.size / 1024)} KB`;
   const href = `/downloads/${vsix.file}`;
 
@@ -45,8 +48,11 @@ export default async function ExtensionPage({ params }: PageProps<"/[lang]/exten
         </details>
         <p className="mt-6 max-w-[60ch] text-small text-soft">{e.soon}</p>
       </PageHead>
+      <PageDemo title={d.landing.demos.editor.title} text={d.landing.demos.editor.text}>
+        <EditorDemo d={d.landing.demos.editor} labels={labels} />
+      </PageDemo>
 
-      <section aria-labelledby="editores" className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
+      <section aria-labelledby="editores" className="mx-auto max-w-[90rem] px-4 pb-24 sm:px-8">
         <h2 id="editores" className="text-head">{e.editorsHeading}</h2>
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           {e.editors.map((ed) => (
@@ -77,7 +83,7 @@ export default async function ExtensionPage({ params }: PageProps<"/[lang]/exten
           <h3 className="mt-12 text-lead font-semibold">{e.updateHeading}</h3>
           <p className="mt-3 max-w-[64ch]">{e.update}</p>
           <p className="mt-8 flex max-w-[64ch] items-start gap-2 text-small text-soft">
-            <ShieldCheck size={18} aria-hidden className="mt-0.5 shrink-0 text-mint" />
+            <ShieldCheck size={18} aria-hidden className="mt-0.5 shrink-0 text-accent" />
             {e.privacy}
           </p>
         </div>

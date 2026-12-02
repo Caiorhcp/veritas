@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -41,16 +40,11 @@ export function LanguageFloat({ lang, label }: { lang: Locale; label: string }) 
 
   return (
     <div ref={ref} className="fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6">
-      <AnimatePresence>
-        {open && (
-          <motion.ul
+              {open && (
+          <ul
             id="menu-idioma"
             aria-label={label}
-            initial={{ opacity: 0, y: 8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.96 }}
-            transition={{ duration: 0.18 }}
-            className="absolute right-0 bottom-full mb-3 w-48 origin-bottom-right bg-paper p-1.5 shadow-lg" /* taste-skill-ignore: flutua sobre a página */
+            className="demo-in absolute right-0 bottom-full mb-2 w-48 bg-paper p-1.5 shadow-lg" /* taste-skill-ignore: flutua sobre a página */
           >
             {LOCALES.map((l) => (
               <li key={l}>
@@ -70,26 +64,25 @@ export function LanguageFloat({ lang, label }: { lang: Locale; label: string }) 
                     setOpen(false);
                   }}
                   className={`flex items-center gap-3 px-3 py-2.5 transition-colors ${
-                    l === lang ? "bg-field font-medium text-on-field" : "hover:bg-surface"
+                    l === lang ? "bg-ink font-medium text-ground" : "hover:bg-surface"
                   }`}
                 >
-                  <Flag locale={l} className="size-6 shrink-0 rounded-full" />
+                  <Flag locale={l} className="size-6 shrink-0" />
                   {LOCALE_NAME[l]}
                 </Link>
               </li>
             ))}
-          </motion.ul>
+          </ul>
         )}
-      </AnimatePresence>
-      <button
+            <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-label={`${label}: ${LOCALE_NAME[lang]}`}
         aria-expanded={open}
         aria-controls="menu-idioma"
-        className="grid size-14 place-items-center rounded-full bg-paper shadow-lg transition-transform hover:scale-105 active:scale-95" /* taste-skill-ignore: botão flutuante */
+        className="grid size-12 place-items-center bg-paper shadow-lg transition-transform hover:-translate-y-0.5 active:scale-95" /* taste-skill-ignore: botão flutuante */
       >
-        <Flag locale={lang} className="size-8 rounded-full" />
+        <Flag locale={lang} className="size-7" />
       </button>
     </div>
   );
