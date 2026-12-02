@@ -1,6 +1,8 @@
 # create-veritas
 
-Cria um projeto que já funciona, com as convenções que ele segue escritas dentro dele.
+Cria um projeto que já funciona, com as convenções essenciais do Veritas (princípios, LGPD,
+projeto existente) escritas dentro dele. Convenções por stack e de design, e os blueprints
+de produção completos, estão no [Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile).
 Qualquer assistente de IA que abrir o repositório (Claude Code, Codex, Cursor, Copilot)
 lê o `AGENTS.md` ou o `CLAUDE.md`, que aponta para `.veritas/INDEX.md`.
 
@@ -23,8 +25,8 @@ create-vite ou create-next-app na hora.
 npx create-veritas init
 ```
 
-Detecta a stack pelo `package.json`, `pyproject.toml`, `requirements.txt` ou `manage.py`
-(vite, next, nestjs, react-native/expo, django, hono + drizzle, python), pede confirmação e
+Detecta e mostra a stack pelo `package.json`, `pyproject.toml`, `requirements.txt` ou
+`manage.py` (vite, next, nestjs, react-native/expo, django, hono + drizzle, python), pede confirmação e
 escreve só `.veritas/`, mais um bloco no `AGENTS.md` e no `CLAUDE.md`. Se esses arquivos já
 existem, o conteúdo fica intacto: o bloco vai entre `<!-- veritas:start -->` e
 `<!-- veritas:end -->` e é trocado, não duplicado, quando você roda de novo.
@@ -39,11 +41,7 @@ npx create-veritas list   # convenções disponíveis
 .veritas/
   INDEX.md          qual convenção vale quando (das descrições das skills)
   VERSION           versão do create-veritas que escreveu
-  vite/SKILL.md     a skill da stack e os .md ao lado dela
   principios/  lgpd/  projeto-existente/ (init)
-  atomic-design/  cores/  tipografia-e-espacamento/
-  direcao-de-arte/  revisao-de-design/
-  responsividade/                              (front e mobile)
 AGENTS.md
 CLAUDE.md
 ```
@@ -84,6 +82,7 @@ changing code. `npm create veritas@latest my-app` creates a Vite or Next.js proj
 your existing `AGENTS.md`/`CLAUDE.md` content. Every prompt has a flag (`--stack`,
 `--skills`, `--yes`, `--no-install`, `--dir`, `--lang en`); in a non-interactive terminal
 a missing answer is an error naming the flag. The conventions themselves are in
-Portuguese.
+Portuguese. Stack and design conventions and full blueprints are in
+[Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile).
 
 MIT © Caio Gonçalves

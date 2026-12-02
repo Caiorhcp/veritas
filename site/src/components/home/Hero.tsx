@@ -33,6 +33,9 @@ export function Hero({ lang, d }: { lang: Locale; d: Dictionary }) {
             <Link href={`/${lang}/skills`} className="tap font-medium text-soft underline-offset-4 transition-colors hover:text-ink hover:underline">
               {h.stacksCta}
             </Link>
+            <Link href={`/${lang}/pro`} className="tap font-medium text-accent underline-offset-4 hover:underline">
+              {d.pro.more} →
+            </Link>
           </RevealItem>
           <RevealItem className="mt-12 grid max-w-xl gap-6">
             <div>

@@ -8,9 +8,7 @@ export const TEMPLATES_DIR = join(PKG_ROOT, 'templates');
 export const VERSION: string = JSON.parse(readFileSync(join(PKG_ROOT, 'package.json'), 'utf8')).version;
 
 export const GENERAL = ['principios', 'lgpd'];
-const FRONT_SCOPES = new Set(['frontend', 'mobile']);
-/** Skills de interface que entram em toda stack de front ou mobile. */
-const FRONT = ['atomic-design', 'cores', 'tipografia-e-espacamento', 'direcao-de-arte', 'revisao-de-design', 'responsividade'];
+export const PRO_URL = 'https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile';
 
 export interface Skill {
   name: string;
@@ -40,7 +38,7 @@ export function stackTemplates(dir = TEMPLATES_DIR): string[] {
 
 const readText = (p: string) => (existsSync(p) ? readFileSync(p, 'utf8') : '');
 
-/** Skills de stack que valem para o projeto em `dir`, na ordem de detecção. */
+/** Stacks do projeto em `dir`, na ordem de detecção (só para informar; as convenções delas estão no Pro). */
 export function detectStacks(dir: string): string[] {
   const found: string[] = [];
   const pkgText = readText(join(dir, 'package.json'));
@@ -61,12 +59,9 @@ export function detectStacks(dir: string): string[] {
   return found;
 }
 
-/** Stacks + skills gerais; as de interface (FRONT) se houver front; projeto-existente no init. */
-export function resolveSkills(stacks: string[], catalog: Map<string, Skill>, existing: boolean): string[] {
-  const skills = [...stacks, ...GENERAL];
-  if (stacks.some((s) => FRONT_SCOPES.has(catalog.get(s)?.escopo ?? ''))) skills.push(...FRONT);
-  if (existing) skills.push('projeto-existente');
-  return [...new Set(skills)].filter((s) => catalog.has(s));
+/** Skills gerais; projeto-existente no init. Convenções de stack e design estão no Veritas Pro. */
+export function resolveSkills(catalog: Map<string, Skill>, existing: boolean): string[] {
+  return [...GENERAL, ...(existing ? ['projeto-existente'] : [])].filter((s) => catalog.has(s));
 }
 
 export function buildIndex(skills: string[], catalog: Map<string, Skill>): string {

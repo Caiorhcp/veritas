@@ -11,13 +11,12 @@ const COMMAND = "npm create veritas@latest my-app -- --stack vite";
 // Cada linha da saída: texto e tom. A árvore é a de um projeto gerado de verdade pela CLI.
 const output = (t: T): [string, string][] => [
   [`◇ ${t.stack}: vite`, "text-soft"],
-  [`◇ ${t.conventions}: vite, principios, lgpd, atomic-design +5`, "text-soft"],
+  [`◇ ${t.conventions}: principios, lgpd`, "text-soft"],
   [`✓ ${t.created} my-app/`, "text-mint"],
   ["", ""],
   ["my-app/", "text-ink"],
   ["├── .veritas/", "text-sky"],
   ["│   ├── INDEX.md", "text-sky"],
-  ["│   ├── vite/SKILL.md", "text-sky"],
   ["│   ├── lgpd/SKILL.md", "text-sky"],
   ["│   └── principios/SKILL.md", "text-sky"],
   ["├── src/  api/ pages/ routes/ store/", "text-ink"],

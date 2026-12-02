@@ -41,9 +41,12 @@ describe('detectStacks', () => {
 });
 
 describe('resolveSkills', () => {
-  test('front ganha as skills de interface; init ganha projeto-existente', () => {
-    assert.deepEqual(resolveSkills(['vite'], catalog, false), ['vite', 'principios', 'lgpd', 'atomic-design', 'cores', 'tipografia-e-espacamento', 'direcao-de-arte', 'revisao-de-design', 'responsividade']);
-    assert.deepEqual(resolveSkills(['django'], catalog, true), ['django', 'principios', 'lgpd', 'projeto-existente']);
+  test('só as gerais; init ganha projeto-existente', () => {
+    assert.deepEqual(resolveSkills(catalog, false), ['principios', 'lgpd']);
+    assert.deepEqual(resolveSkills(catalog, true), ['principios', 'lgpd', 'projeto-existente']);
+  });
+  test('o catálogo não traz convenções de stack nem de design (estão no Pro)', () => {
+    for (const s of ['vite', 'nextjs', 'django', 'python', 'atomic-design', 'cores']) assert.ok(!catalog.has(s), s);
   });
   test('o catálogo não traz skills de processo', () => {
     for (const s of ['clickup', 'executar-tasks', 'ajuda', 'atualizar', 'ambiente', 'buscar-skills']) assert.ok(!catalog.has(s), s);
@@ -52,8 +55,8 @@ describe('resolveSkills', () => {
 
 describe('INDEX', () => {
   test('lista cada skill com a descrição do frontmatter', () => {
-    const index = buildIndex(['vite', 'lgpd'], catalog);
-    assert.match(index, /\| \[vite\]\(vite\/SKILL\.md\) \| Use ao criar ou revisar código em projetos React \+ Vite/);
+    const index = buildIndex(['principios', 'lgpd'], catalog);
+    assert.match(index, /\| \[principios\]\(principios\/SKILL\.md\) \| Princípios de engenharia/);
     assert.match(index, /\| \[lgpd\]\(lgpd\/SKILL\.md\) \| Proteção de dados pessoais/);
     assert.doesNotMatch(index, /nextjs/);
   });
@@ -75,13 +78,13 @@ describe('bloco do AGENTS.md', () => {
   });
   test('writeVeritas duas vezes não duplica nada', () => {
     const d = tmp({ 'AGENTS.md': '# Já existia\n' });
-    writeVeritas(d, ['python', 'principios'], catalog);
-    writeVeritas(d, ['python', 'principios'], catalog);
+    writeVeritas(d, ['docs-oficiais', 'principios'], catalog);
+    writeVeritas(d, ['docs-oficiais', 'principios'], catalog);
     const agents = readFileSync(join(d, 'AGENTS.md'), 'utf8');
     assert.ok(agents.startsWith('# Já existia\n'));
     assert.equal(agents.split('veritas:start').length, 2);
     assert.ok(existsSync(join(d, 'CLAUDE.md')));
-    assert.ok(existsSync(join(d, '.veritas/python/architecture.md')));
+    assert.ok(existsSync(join(d, '.veritas/docs-oficiais/fontes.md')));
     assert.ok(existsSync(join(d, '.veritas/VERSION')));
   });
 });
@@ -104,7 +107,8 @@ describe('terminal não interativo', () => {
     const d = tmp({ 'manage.py': '' });
     const r = run(['init', '--yes', '--lang', 'en'], d);
     assert.equal(r.status, 0, r.stderr);
-    assert.ok(existsSync(join(d, '.veritas/django/SKILL.md')));
+    assert.ok(!existsSync(join(d, '.veritas/django')));
+    assert.match(r.stdout, /Veritas Pro, https:\/\/www\.agensi\.io\//);
     assert.ok(existsSync(join(d, '.veritas/projeto-existente/SKILL.md')));
   });
   test('new --stack vite --no-install gera o template com o nome', () => {
@@ -114,6 +118,8 @@ describe('terminal não interativo', () => {
     const app = join(d, 'Meu App');
     assert.equal(JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).name, 'meu-app');
     assert.ok(existsSync(join(app, '.gitignore')));
-    assert.ok(existsSync(join(app, '.veritas/atomic-design/SKILL.md')));
+    assert.ok(existsSync(join(app, '.veritas/lgpd/SKILL.md')));
+    assert.ok(!existsSync(join(app, '.veritas/vite')));
+    assert.match(r.stdout, /Veritas Pro/);
   });
 });

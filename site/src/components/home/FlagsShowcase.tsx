@@ -12,7 +12,7 @@ const STACKS = ["vite", "nextjs"] as const;
 /** O controle de que tudo depende, ampliado: trocar a stack troca o campo de cor e o comando inteiro. */
 export function FlagsShowcase({ lang, d, copy }: { lang: Locale; d: Dictionary["home"]["flags"]; copy: Dictionary["copy"] }) {
   const [stack, setStack] = useState<(typeof STACKS)[number]>("vite");
-  const full = `npx create-veritas new my-app --stack ${stack} --skills ${stack},principios,lgpd,atomic-design --no-install`;
+  const full = `npx create-veritas new my-app --stack ${stack} --skills principios,lgpd --no-install`;
   return (
     <section id="flags" aria-labelledby="flags-titulo" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
       <div className="grid gap-12 rounded-3xl border border-line bg-field p-7 text-on-field sm:p-12 lg:grid-cols-2 lg:gap-16">

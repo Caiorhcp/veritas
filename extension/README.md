@@ -2,7 +2,7 @@
 
 As convenções de engenharia do [Veritas](https://veritasdev.vercel.app) dentro do seu projeto, escritas no formato que cada assistente de IA lê: Cursor, GitHub Copilot, Windsurf, Cline, Roo Code, Continue, Claude Code, Codex e Gemini CLI. Funciona no VS Code e nos editores baseados nele (Cursor, Windsurf, VSCodium, Trae).
 
-As convenções são em português, uma por stack (Vite, Next.js, NestJS, Django, React Native, Python, Bun + Hono) mais as gerais (princípios, LGPD, projeto existente, mapa do código) e as de interface (atomic design, cores, tipografia e espaçamento, direção de arte, revisão de design, responsividade).
+As convenções grátis são em português: as essenciais (princípios, LGPD, projeto existente, mapa do código, docs oficiais). As convenções por stack e de design e os blueprints de produção completos estão no [Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile).
 
 ## O que faz
 
@@ -80,11 +80,13 @@ A extensão não tem telemetria e não envia nada para lugar nenhum. Tudo é esc
 
 ## English
 
-Veritas puts engineering conventions (written in Portuguese, one per stack) inside your project, in each AI assistant's native rule format. Works in VS Code and VS Code–based editors (Cursor, Windsurf, VSCodium, Trae). The UI is in Portuguese by default and English when the editor runs in English.
+Veritas puts its free essential engineering conventions (written in Portuguese) inside your project, in each AI assistant's native rule format. Works in VS Code and VS Code–based editors (Cursor, Windsurf, VSCodium, Trae). The UI is in Portuguese by default and English when the editor runs in English.
 
 - **Apply conventions to project**: detects the stack, lets you confirm the list, writes `.veritas/` plus rule files for Cursor (`.cursor/rules/*.mdc`), GitHub Copilot (`.github/copilot-instructions.md`, `.github/instructions/*.instructions.md`), Windsurf (`.windsurf/rules/`), Cline (`.clinerules/`), Roo Code (`.roo/rules/`), Continue (`.continue/rules/`), Claude Code (`CLAUDE.md`), Codex and others (`AGENTS.md`) and Gemini CLI (`GEMINI.md`). Choose assistants with `veritas.targets`.
 - **Never overwrites your content**: generated `veritas-*` files carry a marker and are fully managed; shared files only get a delimited `<!-- veritas:start --> … <!-- veritas:end -->` block.
 - **Conventions panel**, **search**, **new project** (vite or nextjs template) and **Graphify** integration (code-only graph by default; documents only when you choose; never installs anything silently).
 - **Privacy**: no telemetry, nothing is sent anywhere.
+
+Stack and design conventions and full production blueprints are in [Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile).
 
 License: MIT.

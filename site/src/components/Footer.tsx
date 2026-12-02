@@ -21,6 +21,7 @@ export function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
       title: d.footer.columns.site,
       links: [
         { href: `/${lang}`, label: d.nav.home },
+        { href: `/${lang}/pro`, label: d.nav.pro },
         { href: `/${lang}/skills`, label: d.nav.skills },
         { href: `/${lang}/cli`, label: d.nav.cli },
         { href: `/${lang}/extensao`, label: d.nav.extension },

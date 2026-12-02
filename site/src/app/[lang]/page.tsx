@@ -2,7 +2,7 @@ import { Contribute } from "@/components/home/Contribute";
 import { FlagsShowcase } from "@/components/home/FlagsShowcase";
 import { GeneralSheet, type SheetItem } from "@/components/home/GeneralSheet";
 import { Hero } from "@/components/home/Hero";
-import { StackBoard } from "@/components/home/StackBoard";
+import { ProSection } from "@/components/home/ProSection";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { Network, Puzzle, Search } from "lucide-react";
 import { PonytailSection } from "@/components/home/PonytailSection";
@@ -37,7 +37,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <>
       <Hero lang={lang} d={d} />
       <HowItWorks d={d.home.two} how={d.home.how} />
-      <StackBoard lang={lang} d={d.home.stacks} cta={d.home.stacksCta} />
+      <ProSection lang={lang} d={d.pro} />
       <FlagsShowcase lang={lang} d={d.home.flags} copy={d.copy} />
       <PonytailSection
         id="ponytail"

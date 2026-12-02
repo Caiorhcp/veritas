@@ -133,7 +133,7 @@ VERITAS — atualização
 
   Novidades
     · menu /veritas:ajuda
-    · skill atomic-design
+    · skill lgpd
 
   Falta você fazer
     1. Reiniciar o Claude — plugins carregam na abertura da sessão

@@ -5,7 +5,7 @@ import { basename, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 import {
-  MissingAnswer, VERSION, answer, copyTemplate, detectStacks, loadCatalog, resolveSkills, stackTemplates, writeVeritas,
+  MissingAnswer, PRO_URL, VERSION, answer, copyTemplate, detectStacks, loadCatalog, resolveSkills, stackTemplates, writeVeritas,
 } from './lib.ts';
 
 const MSG = {
@@ -45,6 +45,7 @@ Opções:
     inited: (s: string) => `\nPronto: .veritas/ (${s}), AGENTS.md e CLAUDE.md.`,
     unknownCmd: (c: string) => `Comando desconhecido: ${c}`,
     hasTemplate: 'tem template para create-veritas new',
+    pro: `Convenções por stack e blueprints completos: Veritas Pro, ${PRO_URL}`,
   },
   en: {
     help: `create-veritas ${VERSION}
@@ -82,6 +83,7 @@ Options:
     inited: (s: string) => `\nDone: .veritas/ (${s}), AGENTS.md and CLAUDE.md.`,
     unknownCmd: (c: string) => `Unknown command: ${c}`,
     hasTemplate: 'has a template for create-veritas new',
+    pro: `Stack conventions and full blueprints: Veritas Pro, ${PRO_URL}`,
   },
 };
 
@@ -136,7 +138,7 @@ async function cmdNew(nameArg?: string) {
   const dir = resolve(opts.dir ?? name);
   if (existsSync(dir) && readdirSync(dir).length > 0) throw new Fail(t.notEmpty(dir));
 
-  const skills = opts.skills ? parseSkills(opts.skills) : resolveSkills([stack], catalog, false);
+  const skills = opts.skills ? parseSkills(opts.skills) : resolveSkills(catalog, false);
   copyTemplate(stack, dir, basename(dir).toLowerCase().replace(/[^a-z0-9._-]+/g, '-'));
   writeVeritas(dir, skills, catalog);
 
@@ -151,6 +153,7 @@ async function cmdNew(nameArg?: string) {
     if (!installed) console.error(t.installFailed(pm));
   }
   console.log(t.created(opts.dir ?? name, pm, installed));
+  console.log(t.pro);
 }
 
 async function cmdInit() {
@@ -161,7 +164,7 @@ async function cmdInit() {
   } else {
     const stacks = detectStacks(dir);
     console.log(t.detected(stacks.join(', ')));
-    skills = resolveSkills(stacks, catalog, true);
+    skills = resolveSkills(catalog, true);
   }
   if (!opts.yes) {
     const ok = await answer<string>(undefined, '--yes', interactive, () => ask(t.confirm(skills.join(', '))));
@@ -173,6 +176,7 @@ async function cmdInit() {
   }
   writeVeritas(dir, skills, catalog);
   console.log(t.inited(skills.join(', ')));
+  console.log(t.pro);
 }
 
 function cmdList() {

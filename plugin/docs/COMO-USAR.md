@@ -15,8 +15,13 @@ aqui há tempo, num `CLAUDE.md` que cada projeto tinha diferente, e numa pasta d
 contextos que você copiava na mão. Resultado: o Claude gerava código que passava
 no code review de um jeito e reprovava no de outro.
 
-Agora é um plugin só. Você instala uma vez. Quando pede algo de Django, a
-convenção de Django entra junto; quando é uma API em Bun + Hono, entra a dela.
+Agora é um plugin só, grátis, com o essencial. Você instala uma vez. Quando
+mexe em dado pessoal, a de LGPD entra junto; num sistema legado, a de projeto
+existente.
+
+As convenções por stack (Django, Next.js, Vite, NestJS, React Native, Python,
+Bun + Hono) e de design, os blueprints de produção e os módulos de especialista
+estão no [Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile) (US$ 5, pagamento único).
 
 ---
 
@@ -104,15 +109,12 @@ que couber.
 
 Você pede:
 
-> Preciso de um endpoint que cadastra um cliente e dispara um email de
-> boas-vindas.
+> Adiciona o CPF do cliente no log do checkout para facilitar o suporte.
 
-**Sem o Veritas**, vem uma resposta correta de Django genérico: view que valida,
-salva e manda o email.
+**Sem o Veritas**, vem o log com o CPF inteiro.
 
-**Com o Veritas**, vem a resposta da casa: a lógica vai num service, o serializer
-não consulta outra tabela, e o email dispara em `transaction.on_commit()` — não
-dentro da transação.
+**Com o Veritas**, a `lgpd` entra: o CPF não vai para o log; vai um
+identificador interno, e o agente explica por quê.
 
 A diferença não é o Claude ficar mais inteligente. É ele parar de escolher entre
 cinco jeitos defensáveis e usar o que o time escolheu.
@@ -125,21 +127,7 @@ cinco jeitos defensáveis e usar o que o time escolheu.
 | `mapa-do-codigo` | projeto grande ou desconhecido, pergunta de arquitetura ou de impacto de mudança, repositório com `graphify-out/` |
 | `projeto-existente` | primeira mudança num sistema legado, de cliente ou de outra equipe. Pergunta uma vez se é para conservar a arquitetura dele ou remodelar, e anota a resposta no `CLAUDE.md` do projeto |
 | `lgpd` | código com dado pessoal (CPF, saúde, contato, financeiro), log, exportação, integração com terceiro, dado exposto. Também impede que dado real vá para card, PR, prompt ou máquina de dev |
-| `atomic-design` | onde um componente de interface mora, em qualquer front, inclusive templates Django |
-| `cores` | paleta, tokens de cor, tema escuro, cor de botão, link, foco ou erro, contraste |
-| `tipografia-e-espacamento` | fonte, escala de texto, espaçamento, grade, raio, sombra, breakpoint, tamanho de botão e alvo de toque |
-| `direcao-de-arte` | landing page, site, página de produto, hero, onboarding; página com cara genérica |
-| `revisao-de-design` | antes de entregar uma tela: capturas em 1440 e 390, claro e escuro, e a lista de conferência |
-| `responsividade` | layout do celular (320px) ao monitor largo: rolagem horizontal, grade fluida, menu de celular, tabela e código no celular, área segura, imagem, formulário, tablet no React Native |
 | `clickup` | pegar uma task pelo card, critérios de aceite, relatório de fechamento |
-| `django` | views, serializers, services, models, migrations, auth em Django/DRF |
-| `django-templates` | templates `.html` de Django: componentizar tela, include, form no template, HTMX, Alpine. Num front ainda sem padrão, pergunta a arquitetura antes |
-| `bun-hono-api` | API em Bun + Hono — rotas Hono, Drizzle, Zod, typed errors, JWT |
-| `nestjs` | modules, controllers, services, DTOs, guards |
-| `nextjs` | App Router, Server Components, Server Actions, rotas em `src/app/` |
-| `vite` | front React + Vite — páginas, rotas, stores Zustand, services |
-| `react-native` | telas, navegação, estado, listas |
-| `python` | projeto Python novo, estrutura de módulo, dependências |
 | `docs-oficiais` | dúvida de API de uma lib, erro de função removida, upgrade de versão |
 
 Quatro só rodam quando você chama: `/veritas:ajuda`, `/veritas:atualizar`,
@@ -147,12 +135,6 @@ Quatro só rodam quando você chama: `/veritas:ajuda`, `/veritas:atualizar`,
 sua máquina (Firecrawl, Headroom, claude-mem) e ajusta ao padrão da casa. A `/veritas:executar-tasks` também, ou por uma
 tarefa agendada: ela pega o próximo card do ClickUp com a etiqueta `agente`,
 trabalha e abre o PR.
-
-A `bun-hono-api` é a mais completa: além do `SKILL.md`, ela carrega onze
-arquivos de apoio — arquitetura, convenções de nomes, auth, e cinco padrões
-(módulo novo, erros, paginação, schemas Drizzle, testes). Eles entram sob
-demanda: se a tarefa é criar um módulo, o Claude abre `patterns/new-module.md`
-e mais nada.
 
 ### A `clickup` precisa de um passo a mais
 
@@ -204,9 +186,8 @@ quatro.
 
 ### A minha stack não está aqui
 
-Cinco stacks ficaram de fora na primeira versão — `express`, `fastapi`,
-`flutter`, `go_fiber` e `langgraph` — porque nenhum projeto ativo as usava.
-Se a sua faz falta, abra uma issue ou proponha a skill por PR.
+As convenções por stack estão no [Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile). Se a sua faz falta
+lá também, abra uma issue.
 
 ---
 

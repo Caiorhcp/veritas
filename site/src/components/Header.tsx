@@ -9,6 +9,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 export function Header({ lang, d }: { lang: Locale; d: Dictionary }) {
   const links = [
+    { href: `/${lang}/pro`, label: d.nav.pro },
     { href: `/${lang}/skills`, label: d.nav.skills },
     { href: `/${lang}/cli`, label: d.nav.cli },
     { href: `/${lang}/extensao`, label: d.nav.extension },

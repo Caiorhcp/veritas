@@ -7,6 +7,7 @@ export type SearchEntry = { title: string; text: string; href: string; kind: "pa
 /** Índice da busca, montado no build: páginas, skills, arquivos de apoio e as seções de cada um. */
 export function searchIndex(lang: Locale, d: Dictionary): SearchEntry[] {
   const pages: SearchEntry[] = [
+    { title: d.pro.title, text: d.pro.description, href: `/${lang}/pro`, kind: "page" },
     { title: d.nav.start, text: d.start.description, href: `/${lang}/comecar`, kind: "page" },
     { title: d.cli.title, text: d.cli.description, href: `/${lang}/cli`, kind: "page" },
     { title: d.skills.title, text: d.skills.description, href: `/${lang}/skills`, kind: "page" },

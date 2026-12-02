@@ -75,7 +75,7 @@ async function cmdApply(): Promise<void> {
   const root = await pickRoot();
   if (!root) return;
   const installed = installedSkills(root);
-  const defaults = installed.length ? installed : resolveSkills(detectStacks(root), catalog, true); // projeto aberto = projeto existente, como no `init` da CLI
+  const defaults = installed.length ? installed : resolveSkills(catalog, true); // projeto aberto = projeto existente, como no `init` da CLI
   const skills = await chooseSkills(root, defaults);
   if (skills) apply(root, skills);
 }
@@ -135,11 +135,11 @@ async function cmdNewProject(): Promise<void> {
   if (!name) return;
   const dir = join(parent[0].fsPath, name.trim());
   copyTemplate(stack, dir, packageName(basename(dir)));
-  applyConventions(dir, resolveSkills([stack], catalog, false), catalog, configuredTargets(), conventionsDir);
+  applyConventions(dir, resolveSkills(catalog, false), catalog, configuredTargets(), conventionsDir);
 
   const install = t('Rodar npm install');
   const open = t('Abrir pasta');
-  const choice = await vscode.window.showInformationMessage(t('Projeto criado em {0}.', dir), install, open);
+  const choice = await vscode.window.showInformationMessage(t('Projeto criado em {0}. Convenções por stack e blueprints completos: Veritas Pro (agensi.io).', dir), install, open);
   if (choice === install) {
     const term = vscode.window.createTerminal({ name: 'Veritas: npm install', cwd: dir });
     term.show();

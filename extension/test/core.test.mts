@@ -31,7 +31,8 @@ describe('reuso da CLI', () => {
   test('detecção de stack e seleção de skills vêm da CLI', () => {
     const d = tmp({ 'package.json': JSON.stringify({ dependencies: { next: '1', react: '1' } }) });
     assert.deepEqual(detectStacks(d), ['nextjs']);
-    assert.deepEqual(resolveSkills(['nextjs'], catalog, true), ['nextjs', 'principios', 'lgpd', 'atomic-design', 'cores', 'tipografia-e-espacamento', 'direcao-de-arte', 'revisao-de-design', 'responsividade', 'projeto-existente']);
+    assert.deepEqual(resolveSkills(catalog, true), ['principios', 'lgpd', 'projeto-existente']);
+    assert.ok(!catalog.has('nextjs')); // convenções de stack estão no Veritas Pro
   });
   test('as skills de processo do Claude não vão para o projeto, mas aparecem no painel', () => {
     for (const s of ['clickup', 'executar-tasks', 'ajuda', 'atualizar', 'ambiente', 'buscar-skills']) {
@@ -40,45 +41,44 @@ describe('reuso da CLI', () => {
     }
     const groups = new Map(fullCatalog(CONV, PROC).map((e) => [e.name, e.group]));
     assert.equal(groups.get('clickup'), 'processo');
-    assert.equal(groups.get('vite'), 'stacks');
     assert.equal(groups.get('principios'), 'gerais');
   });
 });
 
 describe('arquivos de regra por assistente', () => {
-  const skills = ['vite', 'principios'];
+  const skills = ['lgpd', 'principios'];
   const byPath = (t: (typeof TARGETS)[number]) => new Map(ruleFiles(t, skills, catalog).map((f) => [f.path, f]));
 
   test('Cursor: .mdc, índice sempre aplicado, uma regra por skill pela description', () => {
     const files = byPath('cursor');
-    assert.deepEqual([...files.keys()], ['.cursor/rules/veritas-index.mdc', '.cursor/rules/veritas-vite.mdc', '.cursor/rules/veritas-principios.mdc']);
+    assert.deepEqual([...files.keys()], ['.cursor/rules/veritas-index.mdc', '.cursor/rules/veritas-lgpd.mdc', '.cursor/rules/veritas-principios.mdc']);
     assert.match(frontmatter(files.get('.cursor/rules/veritas-index.mdc')!.content), /^alwaysApply: true$/m);
-    const vite = files.get('.cursor/rules/veritas-vite.mdc')!.content;
+    const vite = files.get('.cursor/rules/veritas-lgpd.mdc')!.content;
     const fm = frontmatter(vite);
     assert.match(fm, /^alwaysApply: false$/m);
     assert.doesNotMatch(fm, /globs/);
     const desc = JSON.parse(/^description: (.*)$/m.exec(fm)![1]);
-    assert.equal(desc, catalog.get('vite')!.description);
+    assert.equal(desc, catalog.get('lgpd')!.description);
     assert.ok(vite.includes(GENERATED));
-    assert.match(vite, /\.veritas\/vite\/SKILL\.md/);
+    assert.match(vite, /\.veritas\/lgpd\/SKILL\.md/);
   });
   test('Copilot: bloco no copilot-instructions.md e .instructions.md com description', () => {
     const files = byPath('copilot');
     assert.ok(files.get('.github/copilot-instructions.md')!.shared);
     assert.match(files.get('.github/copilot-instructions.md')!.content, /<!-- veritas:start -->[\s\S]*\.veritas\/INDEX\.md[\s\S]*<!-- veritas:end -->/);
-    assert.match(frontmatter(files.get('.github/instructions/veritas-vite.instructions.md')!.content), /^description: "/m);
+    assert.match(frontmatter(files.get('.github/instructions/veritas-lgpd.instructions.md')!.content), /^description: "/m);
   });
   test('Windsurf: trigger always_on no índice e model_decision nas skills', () => {
     const files = byPath('windsurf');
     assert.match(frontmatter(files.get('.windsurf/rules/veritas-index.md')!.content), /^trigger: always_on$/m);
-    assert.match(frontmatter(files.get('.windsurf/rules/veritas-vite.md')!.content), /^trigger: model_decision$/m);
+    assert.match(frontmatter(files.get('.windsurf/rules/veritas-lgpd.md')!.content), /^trigger: model_decision$/m);
   });
   test('Cline e Roo: só o índice, sem frontmatter (sempre ativo), com as descrições', () => {
     for (const [t, path] of [['cline', '.clinerules/veritas-index.md'], ['roo', '.roo/rules/veritas-index.md']] as const) {
       const files = ruleFiles(t, skills, catalog);
       assert.deepEqual(files.map((f) => f.path), [path]);
       assert.ok(files[0].content.startsWith(GENERATED));
-      assert.ok(files[0].content.includes(catalog.get('vite')!.description));
+      assert.ok(files[0].content.includes(catalog.get('lgpd')!.description));
     }
   });
   test('Cline: .clinerules em arquivo único antigo faz usar .cline/rules/', () => {
@@ -88,8 +88,8 @@ describe('arquivos de regra por assistente', () => {
   test('Continue: name obrigatório, índice alwaysApply e skills por description', () => {
     const files = byPath('continue');
     assert.match(frontmatter(files.get('.continue/rules/veritas-index.md')!.content), /^name: Veritas\nalwaysApply: true$/m);
-    const fm = frontmatter(files.get('.continue/rules/veritas-vite.md')!.content);
-    assert.match(fm, /^name: "Veritas: vite"$/m);
+    const fm = frontmatter(files.get('.continue/rules/veritas-lgpd.md')!.content);
+    assert.match(fm, /^name: "Veritas: lgpd"$/m);
     assert.match(fm, /^alwaysApply: false$/m);
   });
   test('Claude, AGENTS.md e Gemini: o mesmo bloco delimitado da CLI', () => {
@@ -108,16 +108,16 @@ describe('applyConventions', () => {
       'AGENTS.md': '# Regras da casa\n',
       '.github/copilot-instructions.md': 'Use pnpm.\n',
       '.cursor/rules/minha-regra.mdc': '---\nalwaysApply: true\n---\nminha\n',
-      '.cursor/rules/veritas-vite.mdc': 'escrito à mão, sem a marca\n',
+      '.cursor/rules/veritas-lgpd.mdc': 'escrito à mão, sem a marca\n',
     });
-    const skills = resolveSkills(detectStacks(d), catalog, true);
+    const skills = resolveSkills(catalog, true);
     const first = applyConventions(d, skills, catalog, TARGETS, CONV);
-    assert.deepEqual(first.skipped, ['.cursor/rules/veritas-vite.mdc']);
-    assert.equal(read(d, '.cursor/rules/veritas-vite.mdc'), 'escrito à mão, sem a marca\n');
+    assert.deepEqual(first.skipped, ['.cursor/rules/veritas-lgpd.mdc']);
+    assert.equal(read(d, '.cursor/rules/veritas-lgpd.mdc'), 'escrito à mão, sem a marca\n');
     assert.ok(read(d, 'AGENTS.md').startsWith('# Regras da casa\n'));
     assert.ok(read(d, '.github/copilot-instructions.md').startsWith('Use pnpm.\n'));
     assert.ok(existsSync(join(d, '.cursor/rules/minha-regra.mdc')));
-    for (const f of ['.veritas/INDEX.md', '.veritas/VERSION', '.veritas/vite/SKILL.md', '.windsurf/rules/veritas-index.md', '.clinerules/veritas-index.md', '.roo/rules/veritas-index.md', '.continue/rules/veritas-lgpd.md', 'CLAUDE.md', 'GEMINI.md']) {
+    for (const f of ['.veritas/INDEX.md', '.veritas/VERSION', '.veritas/principios/SKILL.md', '.windsurf/rules/veritas-index.md', '.clinerules/veritas-index.md', '.roo/rules/veritas-index.md', '.continue/rules/veritas-principios.md', 'CLAUDE.md', 'GEMINI.md']) {
       assert.ok(existsSync(join(d, f)), f);
     }
     const snapshot = (f: string) => read(d, f);
@@ -129,10 +129,10 @@ describe('applyConventions', () => {
 
   test('tirar uma skill apaga a pasta e as regras geradas dela', () => {
     const d = tmp();
-    applyConventions(d, ['python', 'lgpd'], catalog, ['cursor', 'windsurf'], CONV);
+    applyConventions(d, ['principios', 'lgpd'], catalog, ['cursor', 'windsurf'], CONV);
     assert.ok(existsSync(join(d, '.cursor/rules/veritas-lgpd.mdc')));
-    const r = applyConventions(d, ['python'], catalog, ['cursor', 'windsurf'], CONV);
-    assert.deepEqual(installedSkills(d), ['python']);
+    const r = applyConventions(d, ['principios'], catalog, ['cursor', 'windsurf'], CONV);
+    assert.deepEqual(installedSkills(d), ['principios']);
     assert.ok(!existsSync(join(d, '.cursor/rules/veritas-lgpd.mdc')));
     assert.ok(!existsSync(join(d, '.windsurf/rules/veritas-lgpd.md')));
     assert.ok(r.removed.includes('.veritas/lgpd'));
@@ -141,7 +141,7 @@ describe('applyConventions', () => {
 
   test('veritas.targets limita os assistentes escritos', () => {
     const d = tmp();
-    applyConventions(d, ['python'], catalog, ['agents'], CONV);
+    applyConventions(d, ['principios'], catalog, ['agents'], CONV);
     assert.ok(existsSync(join(d, 'AGENTS.md')));
     for (const f of ['CLAUDE.md', '.cursor', '.github', '.windsurf', '.clinerules', '.roo', '.continue', 'GEMINI.md']) assert.ok(!existsSync(join(d, f)), f);
   });
@@ -168,8 +168,8 @@ describe('utilitários', () => {
   });
   test('busca cobre nome, descrição e títulos dos .md', () => {
     const items = searchItems(fullCatalog(CONV, PROC));
-    assert.ok(items.some((i) => i.skill === 'vite' && i.description));
-    assert.ok(items.some((i) => i.skill === 'python' && i.file.endsWith('architecture.md') && i.heading));
+    assert.ok(items.some((i) => i.skill === 'lgpd' && i.description));
+    assert.ok(items.some((i) => i.skill === 'docs-oficiais' && i.file.endsWith('fontes.md') && i.heading));
   });
 });
 

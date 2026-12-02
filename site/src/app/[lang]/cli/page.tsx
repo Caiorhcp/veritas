@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/cli">): Pr
   return pageMeta(lang, "/cli", d.cli.title, d.cli.description);
 }
 
-const FULL = "npx create-veritas new my-app --stack nextjs --skills nextjs,principios,lgpd,atomic-design --dir apps/web --no-install";
+const FULL = "npx create-veritas new my-app --stack nextjs --skills principios,lgpd --dir apps/web --no-install";
 const INIT = "npx create-veritas init --yes";
 
 export default async function CliPage({ params }: PageProps<"/[lang]/cli">) {

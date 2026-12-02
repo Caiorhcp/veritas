@@ -214,10 +214,9 @@ React Native, view transitions, revisão de UI e deploy na Vercel.
 
 **Decisão da casa (2026-10-14): pré-requisito do front.** Pela mesma regra do
 ponytail, não são copiadas para dentro do banco: cada um instala do original.
-O que o Veritas acrescenta é **quando cada uma entra e quem vence**: as skills
-de stack (`nextjs`, `vite`, `react-native`, `django-templates`) chamam a
-skill certa sem a pessoa pedir, e em conflito a convenção da casa ganha. A
-tabela completa está em `skills/atomic-design/skills-de-fora.md`.
+As convenções de stack e de design que decidem quando cada uma entra e quem
+vence estão no Veritas Pro
+(https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile).
 
 **Como instalar.** No Cowork, cada skill vem como `.skill` e se instala com
 "Save skill". No Claude Code:

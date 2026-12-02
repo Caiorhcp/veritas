@@ -1,13 +1,17 @@
 # Veritas
 
-Convenções de engenharia para agentes de código, em forma de skills. Uma skill
-por stack, escrita em português, que o Claude carrega sozinho quando o assunto
-aparece: pediu algo de Django, entra a convenção de Django; mexeu em dado
-pessoal, entra a de LGPD.
+O essencial de engenharia para agentes de código, em forma de skills, em
+português e grátis. O Claude carrega cada uma sozinho quando o assunto aparece:
+mexeu em dado pessoal, entra a de LGPD; projeto legado, entra a de projeto
+existente.
 
 A ideia é simples: o agente para de escolher entre cinco jeitos defensáveis de
 fazer a mesma coisa e usa o que foi decidido — camadas, libs, proibições e
 como testar.
+
+Convenções por stack (Next.js, Vite, NestJS, Django, React Native, Python,
+Bun + Hono) e de design, blueprints de produção e módulos de especialista
+estão no **[Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile)** (US$ 5, pagamento único).
 
 Guia de uso: [`docs/COMO-USAR.md`](docs/COMO-USAR.md).
 
@@ -22,22 +26,8 @@ Guia de uso: [`docs/COMO-USAR.md`](docs/COMO-USAR.md).
 | `projeto-existente` | geral | autoral |
 | `lgpd` | geral | Lei 13.709/2018 e Res. CD/ANPD 15/2024 |
 | `docs-oficiais` | geral | Firecrawl CLI 1.24.4 |
-| `python` | geral | autoral |
 | `clickup` | processo | autoral |
 | `executar-tasks` | processo, **só por `/`** | autoral |
-| `atomic-design` | frontend | autoral |
-| `cores` | frontend | WCAG 2.2 (W3C) |
-| `tipografia-e-espacamento` | frontend | WCAG 2.2 · Apple HIG · Android |
-| `direcao-de-arte` | frontend | autoral |
-| `revisao-de-design` | frontend | autoral |
-| `responsividade` | frontend | WCAG 2.2 (W3C) · MDN |
-| `django` | backend | Django 5.2 |
-| `django-templates` | frontend | Django 6.0 |
-| `bun-hono-api` | backend | autoral (Bun, Hono, Drizzle, Zod) |
-| `nestjs` | backend | NestJS 11 |
-| `nextjs` | frontend | Next 16.2.4 |
-| `vite` | frontend | Vite 8.0.1 |
-| `react-native` | mobile | React Native 0.86.2 |
 | `ajuda` | geral, **só por `/`** | autoral |
 | `atualizar` | geral, **só por `/`** | autoral |
 | `buscar-skills` | geral, **só por `/`** | autoral |
@@ -109,21 +99,11 @@ lgpd-skills) estão em [`docs/FERRAMENTAS.md`](docs/FERRAMENTAS.md).
 
 ## Inspiração
 
-As skills `cores`, `tipografia-e-espacamento`, `direcao-de-arte` e
-`revisao-de-design` são texto original do Veritas. Para escrevê-las, estas
-skills de terceiros foram lidas como referência, sem cópia de frase, lista ou
-estrutura:
-
-- `design-taste-frontend`, `high-end-visual-design`, `minimalist-ui`,
-  `redesign-existing-projects`, `stitch-design-taste` e
-  `industrial-brutalist-ui`, do [Taste Skill](https://github.com/Leonxlnx/taste-skill)
-  (Leonxlnx, MIT; as antigas hoje moram em
-  [taste-skill-classics](https://github.com/Leonxlnx/taste-skill-classics)).
-- `web-design-guidelines`, da Vercel
-  ([vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)).
-
-Os números de contraste e de alvo de toque vêm das fontes oficiais citadas em
-cada skill (W3C, Apple, Android Developers).
+O módulo de design do [Veritas Pro](https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile) foi inspirado pelas skills de
+design do [Taste Skill](https://github.com/Leonxlnx/taste-skill) (Leonxlnx,
+MIT) e pela `web-design-guidelines`, da Vercel
+([vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)),
+sem cópia de frase, lista ou estrutura.
 
 ## Licença
 

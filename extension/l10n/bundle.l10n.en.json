@@ -35,7 +35,7 @@
   "O projeto precisa de um nome.": "The project needs a name.",
   "Pasta onde o projeto vai ser criado": "Folder where the project will be created",
   "Processo (Claude)": "Process (Claude)",
-  "Projeto criado em {0}.": "Project created at {0}.",
+  "Projeto criado em {0}. Convenções por stack e blueprints completos: Veritas Pro (agensi.io).": "Project created at {0}. Stack conventions and full blueprints: Veritas Pro (agensi.io).",
   "Rodar npm install": "Run npm install",
   "Stack do projeto": "Project stack",
   "Stacks": "Stacks",

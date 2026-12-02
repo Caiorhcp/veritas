@@ -4,12 +4,12 @@
     "name": "Caio Gonçalves",
     "email": "caiorhcp12@gmail.com"
   },
-  "description": "Convenções de engenharia do Veritas, com Ponytail e Graphify, para agentes de código",
+  "description": "O essencial de engenharia do Veritas, com Ponytail e Graphify, para agentes de código",
   "plugins": [
     {
       "name": "veritas",
       "source": "./plugin",
-      "description": "Convenções, arquitetura e proibições por stack. Instala junto o Ponytail e o Graphify."
+      "description": "Skills essenciais grátis: princípios, LGPD, projeto existente, mapa do código, docs oficiais. Instala junto o Ponytail e o Graphify. Convenções por stack e de design, blueprints de produção e módulos de especialista: Veritas Pro (https://www.agensi.io/skills/veritas-pro-production-blueprints-for-web-mobile)."
     },
     {
       "name": "ponytail",
