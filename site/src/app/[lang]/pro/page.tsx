@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/pro">): Pr
 export default async function ProPage({ params }: PageProps<"/[lang]/pro">) {
   const lang = await resolveLocale(params);
   const p = getDictionary(lang).pro;
-  const mark = (on: boolean) =>
-    on ? <Check size={20} aria-label={p.yes} className="mx-auto text-mint" /> : <Minus size={20} aria-label={p.no} className="mx-auto text-soft" />;
+  const mark = (on: boolean | string) =>
+    typeof on === "string" ? <span className="text-small text-soft">{on}</span> : on ? <Check size={20} aria-label={p.yes} className="mx-auto text-mint" /> : <Minus size={20} aria-label={p.no} className="mx-auto text-soft" />;
 
   return (
     <>
