@@ -1,8 +1,7 @@
 export const pt = {
   meta: {
-    title: "Veritas · Convenções de engenharia para agentes de código",
-    description:
-      "Plugin do Claude Code, CLI e extensão com o essencial de engenharia para agentes de código, grátis e em português. Convenções por stack e de design e blueprints de produção no Veritas Pro.",
+    title: "Veritas: skills para Claude Code e regras para IA",
+    description: "Skills grátis para Claude Code, Cursor e outros agentes de código: convenções de engenharia, CLI e extensão. Código aberto, em português, licença MIT.",
     keywords: ["Claude Code", "plugin", "skills", "AGENTS.md", "convenções de código", "Next.js", "Vite", "Django", "NestJS", "React Native", "LGPD", "create-veritas"],
     ogKicker: "veritas · código aberto, MIT",
   },
@@ -156,6 +155,7 @@ export const pt = {
     inspired: "Inspirado no Prumo, da St. Joseph Works",
     photo: "Economia de tokens: Ponytail, de Dietrich Gebert (MIT)",
     graphify: "Mapa do código: Graphify, da Graphify Labs (Apache-2.0)",
+    analytics: "Este site usa o Vercel Web Analytics: sem cookies, só dados agregados.",
     top: "Topo",
   },
   skills: {
@@ -387,6 +387,16 @@ export const pt = {
       heading: "Nove módulos. US$ 5, uma vez.",
       text: "Blueprints de produção com um projeto inicial instalado, testado e compilado antes do lançamento. Para Claude Code, Cursor, Codex CLI, Gemini CLI e outros agentes que leem SKILL.md.",
     },
+  },
+  seo: {
+    start: ["Começar com o Veritas no Claude Code e no Cursor", "Instale o plugin do Veritas no Claude Code, escreva as convenções de código para IA no seu projeto com a CLI e contribua com uma regra nova."],
+    extension: ["Extensão Veritas para VS Code, Cursor e Windsurf", "Baixe a extensão do Veritas (.vsix) para VS Code, Cursor, Windsurf e VSCodium: regras para o agente de IA no editor, com o passo a passo."],
+    pro: ["Veritas Pro: blueprints de produção para agentes de IA", "Skill paga com 4 blueprints de produção (Next.js, Vite + API, Django, React Native), boas práticas Next.js com IA, LGPD e Stripe. US$ 5, pagamento único."],
+    cli: ["create-veritas: CLI de convenções de código para IA", "A CLI create-veritas cria um projeto com convenções de código para IA já dentro (AGENTS.md, regras para Cursor e Claude) ou as põe num projeto existente."],
+    skills: ["Skills grátis para Claude Code e Cursor · Veritas", "Catálogo de skills grátis do Veritas para Claude Code e agentes de código: princípios, LGPD e processo, com o texto completo de cada SKILL.md."],
+    skill: ["{name}: skill para Claude Code · Veritas", "{description}"],
+    doc: ["{doc} · {name} · Veritas", "{doc}: referência da skill {name} do Veritas, com convenções de código para Claude Code, Cursor e outros agentes de IA."],
+    home: "Início",
   },
   notFound: { title: "Página não encontrada", text: "Esse endereço não existe, ou mudou de lugar.", back: "Voltar ao início" },
 };

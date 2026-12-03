@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { SkillArticle } from "@/components/SkillArticle";
 import { LOCALES } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { pageMeta } from "@/lib/seo";
+import { fill, pageMeta } from "@/lib/seo";
 import { docTitle, getSkill, getSkills, headings, readSkillDoc, renderMarkdown } from "@/lib/skills";
 import { resolveLocale } from "../../../params";
 
@@ -26,7 +26,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/skills/[na
   const found = await load(params);
   if (!found) return {};
   const { skill, file, markdown } = found;
-  return pageMeta(lang, `/skills/${skill.name}/${file.slice(0, -3)}`, `${docTitle(markdown, file)} · ${skill.name}`, skill.description);
+  const [title, description] = getDictionary(lang).seo.doc;
+  const values = { name: skill.name, doc: docTitle(markdown, file) };
+  const meta = pageMeta(lang, `/skills/${skill.name}/${file.slice(0, -3)}`, fill(title, values), fill(description, values));
+  // a página de apoio usa a imagem da skill: o opengraph-image do segmento pai não desce até aqui
+  return { ...meta, openGraph: { ...meta.openGraph, images: [{ url: `/${lang}/skills/${skill.name}/opengraph-image`, width: 1200, height: 630 }] } };
 }
 
 export default async function SkillDocPage({ params }: PageProps<"/[lang]/skills/[name]/[...doc]">) {

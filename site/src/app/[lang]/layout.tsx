@@ -3,7 +3,10 @@ import { Archivo, Geist_Mono, Instrument_Sans } from "next/font/google"; // tast
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LanguageFloat } from "@/components/LanguageFloat";
-import { HTML_LANG, OG_LOCALE } from "@/i18n/config";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { JsonLd } from "@/components/JsonLd";
+import { HTML_LANG } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMeta } from "@/lib/seo";
 import { absolute, LINKS, SITE } from "@/lib/site";
@@ -25,15 +28,16 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const d = getDictionary(lang);
   return {
     metadataBase: new URL(SITE.url),
-    title: { default: d.meta.title, template: `%s · ${SITE.name}` },
-    description: d.meta.description,
+    ...pageMeta(lang, "/", d.meta.title, d.meta.description),
     keywords: d.meta.keywords,
     authors: [{ name: SITE.author, url: LINKS.author }],
     creator: SITE.author,
-    ...pageMeta(lang, "/"),
-    openGraph: { type: "website", locale: OG_LOCALE[lang], siteName: SITE.name, url: `/${lang}`, title: d.meta.title, description: d.meta.description },
-    twitter: { card: "summary_large_image", title: d.meta.title, description: d.meta.description },
     robots: { index: true, follow: true },
+    // Tokens do Search Console e do Bing Webmaster; sem a variável, a tag não sai
+    verification: {
+      google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+      other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
+    },
   };
 }
 
@@ -52,14 +56,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const d = getDictionary(lang);
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "SoftwareSourceCode",
-    name: SITE.name,
-    description: d.meta.description,
-    url: absolute(`/${lang}`),
-    codeRepository: LINKS.repo,
-    license: "https://opensource.org/licenses/MIT",
-    programmingLanguage: ["Markdown", "TypeScript"],
-    author: { "@type": "Person", name: SITE.author, url: LINKS.author },
+    "@graph": [
+      { "@type": "Person", "@id": `${SITE.url}/#author`, name: SITE.author, url: LINKS.author, sameAs: [LINKS.author] },
+      { "@type": "WebSite", "@id": `${SITE.url}/#website`, name: SITE.name, url: absolute(`/${lang}`), inLanguage: HTML_LANG[lang], description: d.meta.description, publisher: { "@id": `${SITE.url}/#author` } },
+    ],
   };
 
   return (
@@ -75,7 +75,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <main id="conteudo">{children}</main>
         <Footer lang={lang} d={d} />
         <LanguageFloat lang={lang} label={d.nav.language} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+        <JsonLd data={jsonLd} />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

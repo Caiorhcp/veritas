@@ -7,14 +7,16 @@ import { ProBadge } from "@/components/Logo";
 import { PageDemo } from "@/components/PageDemo";
 import { PageHead } from "@/components/PageHead";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
 import { getDictionary } from "@/i18n/dictionaries";
+import { absolute, LINKS, SITE } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { resolveLocale } from "../params";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/pro">): Promise<Metadata> {
   const lang = await resolveLocale(params);
   const d = getDictionary(lang);
-  return pageMeta(lang, "/pro", d.pro.title, d.pro.description);
+  return pageMeta(lang, "/pro", d.seo.pro[0], d.seo.pro[1]);
 }
 
 export default async function ProPage({ params }: PageProps<"/[lang]/pro">) {
@@ -25,8 +27,21 @@ export default async function ProPage({ params }: PageProps<"/[lang]/pro">) {
   const mark = (on: boolean | string) =>
     typeof on === "string" ? <span className="text-small text-soft">{on}</span> : on ? <Check size={20} aria-label={p.yes} className="mx-auto text-accent" /> : <Minus size={20} aria-label={p.no} className="mx-auto text-soft" />;
 
+  const app = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Veritas Pro",
+    description: d.seo.pro[1],
+    url: absolute(`/${lang}/pro`),
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Windows, macOS, Linux",
+    offers: { "@type": "Offer", price: "5", priceCurrency: "USD", url: LINKS.pro, availability: "https://schema.org/InStock" },
+    author: { "@type": "Person", name: SITE.author, url: LINKS.author },
+  };
+
   return (
     <>
+      <JsonLd data={app} />
       <PageHead title={<span className="flex flex-wrap items-center gap-x-[0.25em]">Veritas <ProBadge className="text-[0.55em]" /></span>} lead={p.lead}>
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
           <BuyButton d={p} />

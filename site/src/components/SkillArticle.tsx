@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/pt";
-import { repoFile } from "@/lib/site";
+import { absolute, repoFile } from "@/lib/site";
+import { JsonLd } from "./JsonLd";
 import { docTitle, type Heading, readSkillDoc, type Skill } from "@/lib/skills";
 import { Command } from "./Command";
 import { PtNote } from "./PtNote";
@@ -25,8 +26,20 @@ export function SkillArticle({
   const s = d.skills;
   const base = `/${lang}/skills/${skill.name}`;
   const isMain = file === "SKILL.md";
+  const trail = [
+    [d.seo.home, `/${lang}`],
+    [d.nav.skills, `/${lang}/skills`],
+    [skill.name, base],
+    ...(isMain ? [] : [[file.slice(0, -3), `${base}/${file.slice(0, -3)}`]]),
+  ];
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map(([name, href], i) => ({ "@type": "ListItem", position: i + 1, name, item: absolute(href) })),
+  };
   return (
     <div className="mx-auto grid max-w-[90rem] gap-12 px-4 pt-12 pb-32 sm:px-8 sm:pt-16 lg:grid-cols-12">
+      <JsonLd data={breadcrumb} />
       <aside className="lg:col-span-3">
         <div className="space-y-8 lg:sticky lg:top-24">
           <Link href={`/${lang}/skills`} className="inline-block font-medium underline-offset-4 hover:underline tap">

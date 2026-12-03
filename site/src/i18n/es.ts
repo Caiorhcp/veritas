@@ -2,9 +2,8 @@ import type { Dictionary } from "./pt";
 
 export const es: Dictionary = {
   meta: {
-    title: "Veritas · Convenciones de ingeniería para agentes de código",
-    description:
-      "Plugin de Claude Code, CLI y extensión con lo esencial de ingeniería para agentes de código, gratis. Convenciones por stack y de diseño y blueprints de producción en Veritas Pro.",
+    title: "Veritas: skills para Claude Code y reglas para IA",
+    description: "Skills gratis para Claude Code, Cursor y otros agentes de código: convenciones de ingeniería, CLI y extensión. Código abierto, licencia MIT.",
     keywords: ["Claude Code", "plugin", "skills", "AGENTS.md", "convenciones de código", "Next.js", "Vite", "Django", "NestJS", "React Native", "LGPD", "create-veritas"],
     ogKicker: "veritas · código abierto, MIT",
   },
@@ -158,6 +157,7 @@ export const es: Dictionary = {
     inspired: "Inspirado en Prumo, de St. Joseph Works",
     photo: "Ahorro de tokens: Ponytail, de Dietrich Gebert (MIT)",
     graphify: "Mapa del código: Graphify, de Graphify Labs (Apache-2.0)",
+    analytics: "Este sitio usa Vercel Web Analytics: sin cookies, solo datos agregados.",
     top: "Arriba",
   },
   skills: {
@@ -389,6 +389,16 @@ export const es: Dictionary = {
       heading: "Nueve módulos. US$ 5, una vez.",
       text: "Blueprints de producción, cada uno con un proyecto inicial instalado, probado y compilado antes del lanzamiento. Para Claude Code, Cursor, Codex CLI, Gemini CLI y otros agentes que leen SKILL.md.",
     },
+  },
+  seo: {
+    start: ["Empezar con Veritas en Claude Code y Cursor", "Instala el plugin de Veritas en Claude Code, escribe las convenciones de código para IA en tu proyecto con la CLI y contribuye con una regla."],
+    extension: ["Extensión Veritas para VS Code, Cursor y Windsurf", "Descarga la extensión de Veritas (.vsix) para VS Code, Cursor, Windsurf y VSCodium: reglas para el agente de IA en tu editor, paso a paso."],
+    pro: ["Veritas Pro: blueprints de producción para agentes de IA", "Skill de pago con 4 blueprints de producción (Next.js, Vite + API, Django, React Native), convenciones de stack y diseño, LGPD y Stripe. US$ 5, pago único."],
+    cli: ["create-veritas: generador de reglas para Cursor e IA", "La CLI create-veritas crea un proyecto con reglas de código para IA incluidas (AGENTS.md, reglas para Cursor y Claude) o las añade a uno existente."],
+    skills: ["Skills gratis para Claude Code y Cursor · Veritas", "Catálogo de skills gratis de Veritas para Claude Code y agentes de código: principios, LGPD y proceso, con el texto completo de cada SKILL.md."],
+    skill: ["{name}: skill para Claude Code · Veritas", "La skill {name} de Veritas para Claude Code, Cursor y otros agentes de código. Gratis, licencia MIT, texto completo del SKILL.md (en portugués)."],
+    doc: ["{doc} · {name} · Veritas", "{doc}: referencia de la skill {name} de Veritas, convenciones de código para Claude Code, Cursor y otros agentes de IA (en portugués)."],
+    home: "Inicio",
   },
   notFound: { title: "Página no encontrada", text: "Esta dirección no existe, o cambió de lugar.", back: "Volver al inicio" },
 };

@@ -8,8 +8,11 @@ type Entry = MetadataRoute.Sitemap[number];
 // Cada página aparece nas três línguas, com o hreflang das outras versões
 function localized(path: string, extra: Omit<Entry, "url" | "alternates">): Entry[] {
   const languages = Object.fromEntries(Object.entries(languageAlternates(path)).map(([k, v]) => [k, absolute(v)]));
-  return LOCALES.map((lang) => ({ url: absolute(`/${lang}${path === "/" ? "" : path}`), alternates: { languages }, ...extra }));
+  return LOCALES.map((lang) => ({ url: absolute(`/${lang}${path === "/" ? "" : path}`), lastModified: BUILT, alternates: { languages }, ...extra }));
 }
+
+// shortcut: data do build para todas as URLs; trocar pela data do último commit de cada arquivo se o Search Console pedir precisão
+const BUILT = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

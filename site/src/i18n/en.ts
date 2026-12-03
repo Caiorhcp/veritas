@@ -2,9 +2,8 @@ import type { Dictionary } from "./pt";
 
 export const en: Dictionary = {
   meta: {
-    title: "Veritas · Engineering conventions for coding agents",
-    description:
-      "Claude Code plugin, CLI and extension with the engineering essentials for coding agents, free. Stack and design conventions and production blueprints in Veritas Pro.",
+    title: "Veritas: Claude Code skills and AI coding agent rules",
+    description: "Free Claude Code skills and AI coding agent rules for Cursor, Codex and more: engineering conventions, a CLI and an editor extension. Open source, MIT.",
     keywords: ["Claude Code", "plugin", "skills", "AGENTS.md", "coding conventions", "Next.js", "Vite", "Django", "NestJS", "React Native", "LGPD", "create-veritas"],
     ogKicker: "veritas · open source, MIT",
   },
@@ -158,6 +157,7 @@ export const en: Dictionary = {
     inspired: "Inspired by Prumo, by St. Joseph Works",
     photo: "Token savings: Ponytail, by Dietrich Gebert (MIT)",
     graphify: "Code map: Graphify, by Graphify Labs (Apache-2.0)",
+    analytics: "This site uses Vercel Web Analytics: cookieless, aggregated data only.",
     top: "Top",
   },
   skills: {
@@ -389,6 +389,16 @@ export const en: Dictionary = {
       heading: "Nine modules. US$ 5, once.",
       text: "Production blueprints, each with a starter project that was installed, tested and built before release. For Claude Code, Cursor, Codex CLI, Gemini CLI and other agents that read SKILL.md.",
     },
+  },
+  seo: {
+    start: ["Get started with Veritas in Claude Code and Cursor", "Install the Veritas plugin in Claude Code, write AI coding conventions into your project with the CLI, and contribute a new rule."],
+    extension: ["Veritas extension for VS Code, Cursor and Windsurf", "Download the Veritas extension (.vsix) for VS Code, Cursor, Windsurf and VSCodium: AI agent rules in your editor, with install steps for each one."],
+    pro: ["Veritas Pro: production blueprints for AI coding agents", "Paid skill with 4 production blueprints (Next.js, Vite + API, Django, React Native), stack and design conventions, LGPD and Stripe. US$ 5, one-time."],
+    cli: ["create-veritas: Cursor rules and AGENTS.md generator", "The create-veritas CLI scaffolds a project with AI coding rules built in (AGENTS.md, Cursor rules, Claude skills) or adds them to an existing project."],
+    skills: ["Free Claude Code skills for AI coding agents · Veritas", "Browse the free Veritas Claude Code skills: engineering principles, LGPD data protection and process rules, with the full text of every SKILL.md."],
+    skill: ["{name}: Claude Code skill · Veritas", "The {name} skill from Veritas for Claude Code, Cursor and other AI coding agents. Free and MIT licensed, full SKILL.md text (in Portuguese)."],
+    doc: ["{doc} · {name} · Veritas", "{doc}: reference for the Veritas {name} skill, coding conventions for Claude Code, Cursor and other AI agents (in Portuguese)."],
+    home: "Home",
   },
   notFound: { title: "Page not found", text: "This address does not exist, or it has moved.", back: "Back to the home page" },
 };

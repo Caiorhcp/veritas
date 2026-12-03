@@ -15,7 +15,7 @@ const fill = (s: string) => s.replaceAll("{version}", vsix.version);
 export async function generateMetadata({ params }: PageProps<"/[lang]/extensao">): Promise<Metadata> {
   const lang = await resolveLocale(params);
   const d = getDictionary(lang);
-  return pageMeta(lang, "/extensao", d.extension.title, d.extension.description);
+  return pageMeta(lang, "/extensao", d.seo.extension[0], d.seo.extension[1]);
 }
 
 export default async function ExtensionPage({ params }: PageProps<"/[lang]/extensao">) {

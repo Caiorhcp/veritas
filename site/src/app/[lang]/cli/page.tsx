@@ -12,7 +12,7 @@ import { resolveLocale } from "../params";
 export async function generateMetadata({ params }: PageProps<"/[lang]/cli">): Promise<Metadata> {
   const lang = await resolveLocale(params);
   const d = getDictionary(lang);
-  return pageMeta(lang, "/cli", d.cli.title, d.cli.description);
+  return pageMeta(lang, "/cli", d.seo.cli[0], d.seo.cli[1]);
 }
 
 const FULL = "npx create-veritas new my-app --stack nextjs --skills principios,lgpd --dir apps/web --no-install";

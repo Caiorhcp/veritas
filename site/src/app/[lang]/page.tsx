@@ -8,7 +8,9 @@ import { Hero } from "@/components/home/Hero";
 import { How } from "@/components/home/How";
 import { ProCta } from "@/components/home/ProCta";
 import { Split } from "@/components/home/Split";
+import { JsonLd } from "@/components/JsonLd";
 import { getDictionary } from "@/i18n/dictionaries";
+import { absolute, LINKS, SITE } from "@/lib/site";
 import { getSkill } from "@/lib/skills";
 import { GENERAL_ORDER } from "@/lib/stacks";
 import { resolveLocale } from "./params";
@@ -26,8 +28,23 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     : <EditorDemo d={l.demos.editor} labels={labels} />;
   const items = (["chat", "cli", "pro", "editor"] as const).map((k) => ({ id: `demo-${k}`, title: l.demos[k].title, text: l.demos[k].text, demo: demo(k), demoMobile: demo(k) }));
 
+  const app = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: SITE.name,
+    description: d.meta.description,
+    url: absolute(`/${lang}`),
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Windows, macOS, Linux",
+    license: "https://opensource.org/licenses/MIT",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    author: { "@type": "Person", name: SITE.author, url: LINKS.author },
+    sameAs: [LINKS.repo, LINKS.npm],
+  };
+
   return (
     <>
+      <JsonLd data={app} />
       <Hero lang={lang} d={d} />
       <Split d={l.split} pro={d.pro} skills={skills} />
       <How d={l.how} />

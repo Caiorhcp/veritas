@@ -10,7 +10,7 @@ import { resolveLocale } from "../params";
 export async function generateMetadata({ params }: PageProps<"/[lang]/skills">): Promise<Metadata> {
   const lang = await resolveLocale(params);
   const d = getDictionary(lang);
-  return pageMeta(lang, "/skills", d.skills.title, d.skills.description);
+  return pageMeta(lang, "/skills", d.seo.skills[0], d.seo.skills[1]);
 }
 
 const GROUPS = ["frontend", "backend", "mobile", "geral", "processo", "manual"] as const;

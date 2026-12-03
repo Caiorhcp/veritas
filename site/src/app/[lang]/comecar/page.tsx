@@ -9,7 +9,7 @@ import { resolveLocale } from "../params";
 export async function generateMetadata({ params }: PageProps<"/[lang]/comecar">): Promise<Metadata> {
   const lang = await resolveLocale(params);
   const d = getDictionary(lang);
-  return pageMeta(lang, "/comecar", d.start.title, d.start.description);
+  return pageMeta(lang, "/comecar", d.seo.start[0], d.seo.start[1]);
 }
 
 export default async function StartPage({ params }: PageProps<"/[lang]/comecar">) {

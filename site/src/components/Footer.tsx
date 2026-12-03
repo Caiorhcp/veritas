@@ -74,6 +74,7 @@ export function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
             <p className="text-on-field-soft">
               <a href={LINKS.graphify} className="underline underline-offset-4 hover:text-on-field">{d.footer.graphify}</a>
             </p>
+            <p className="text-on-field-soft">{d.footer.analytics}</p>
           </div>
         </div>
         <div className="mt-14 flex items-center justify-between gap-4 pr-16 text-small sm:pr-20">

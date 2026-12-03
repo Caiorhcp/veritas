@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { SkillArticle } from "@/components/SkillArticle";
 import { LOCALES } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { pageMeta } from "@/lib/seo";
+import { fill, pageMeta } from "@/lib/seo";
 import { getSkill, getSkills, headings, renderMarkdown } from "@/lib/skills";
 import { resolveLocale } from "../../params";
 
@@ -14,7 +14,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/skills/[na
   const lang = await resolveLocale(params);
   const skill = getSkill((await params).name);
   if (!skill) return {};
-  return pageMeta(lang, `/skills/${skill.name}`, skill.name, skill.description);
+  const [title, description] = getDictionary(lang).seo.skill;
+  const values = { name: skill.name, description: skill.description };
+  return pageMeta(lang, `/skills/${skill.name}`, fill(title, values), fill(description, values));
 }
 
 export default async function SkillPage({ params }: PageProps<"/[lang]/skills/[name]">) {
