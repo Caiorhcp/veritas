@@ -18,7 +18,8 @@ export const LINKS = {
   graphify: "https://github.com/Graphify-Labs/graphify",
   graphifyAuthor: "https://github.com/Graphify-Labs",
   stjoseph: "https://stjosephworks.org",
-  pro: "https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent",
+  // Os módulos do antigo Veritas Pro são grátis desde a 4.0: o botão leva às instruções de instalação.
+  pro: "https://github.com/Caiorhcp/veritas#usar",
 };
 
 /** Arquivo do repositório no GitHub (caminho a partir da raiz). */

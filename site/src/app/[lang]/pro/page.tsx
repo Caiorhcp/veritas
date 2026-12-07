@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BuyButton, ProModules } from "@/components/home/ProSection";
 import { ProDemo } from "@/components/demos/ProDemo";
-import { ProBadge } from "@/components/Logo";
 import { PageDemo } from "@/components/PageDemo";
 import { PageHead } from "@/components/PageHead";
 import { Reveal } from "@/components/Reveal";
@@ -30,19 +29,19 @@ export default async function ProPage({ params }: PageProps<"/[lang]/pro">) {
   const app = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Veritas Pro",
+    name: "Veritas",
     description: d.seo.pro[1],
     url: absolute(`/${lang}/pro`),
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Windows, macOS, Linux",
-    offers: { "@type": "Offer", price: "5", priceCurrency: "USD", url: LINKS.pro, availability: "https://schema.org/InStock" },
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD", url: LINKS.pro, availability: "https://schema.org/InStock" },
     author: { "@type": "Person", name: SITE.author, url: LINKS.author },
   };
 
   return (
     <>
       <JsonLd data={app} />
-      <PageHead title={<span className="flex flex-wrap items-center gap-x-[0.25em]">Veritas <ProBadge className="text-[0.55em]" /></span>} lead={p.lead}>
+      <PageHead title={p.title} lead={p.lead}>
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
           <BuyButton d={p} />
           <span className="text-lead font-semibold">

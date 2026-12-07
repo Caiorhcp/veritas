@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { Dictionary } from "@/i18n/pt";
 import { LINKS } from "@/lib/site";
 
-/** Botão de compra: vai para a página do Veritas Pro na Agensi. */
+/** Botão de instalação: leva às instruções do plugin no repositório. */
 export function BuyButton({ d, tone = "bg-accent text-on-accent hover:bg-accent-hover" }: { d: Dictionary["pro"]; tone?: string }) {
   return (
     <a href={LINKS.pro} className={`group inline-flex min-h-12 items-center gap-2 px-6 font-semibold transition-[background-color,transform] active:scale-95 ${tone}`}>
@@ -12,7 +12,7 @@ export function BuyButton({ d, tone = "bg-accent text-on-accent hover:bg-accent-
   );
 }
 
-/** Os módulos do Pro: lista em duas colunas, cada um com um bloco quadrado. */
+/** Os nove módulos: lista em duas colunas, cada um com um bloco quadrado. */
 export function ProModules({ d }: { d: Dictionary["pro"] }) {
   return (
     <ul className="grid gap-x-12 gap-y-10 md:grid-cols-2">

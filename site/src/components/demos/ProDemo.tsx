@@ -6,7 +6,7 @@ import { DemoPlayer, type DemoLabels, In, Typed } from "./DemoPlayer";
 
 const PICK = 8; // Stripe, o último dos nove
 
-/** Demo 3: o roteador do Veritas Pro acende um módulo só, dos nove. */
+/** Demo 3: o pedido acende um módulo só, dos nove. */
 export function ProDemo({ d, modules, labels }: { d: Dictionary["landing"]["demos"]["pro"]; modules: string[]; labels: DemoLabels }) {
   return (
     <DemoPlayer title={d.title} captions={d.captions} durations={[1700, 1700, 2100, 3400]} labels={labels} screenClass="h-[25rem]">

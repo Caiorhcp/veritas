@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { ProBadge } from "@/components/Logo";
 import type { Dictionary } from "@/i18n/pt";
 import { BuyButton } from "./ProSection";
 import { Reveal } from "@/components/Reveal";
 
 export type SkillLink = { name: string; href: string };
 
-/** Grátis e Pro lado a lado: o grátis no fundo da página, o Pro num campo cheio. */
+/** O plugin e os nove módulos lado a lado: o plugin no fundo da página, os módulos num campo cheio. */
 export function Split({ d, pro, skills }: { d: Dictionary["landing"]["split"]; pro: Dictionary["pro"]; skills: SkillLink[] }) {
   return (
     <section aria-labelledby="gratis-e-pro" className="mx-auto max-w-[90rem] px-4 pb-32 sm:px-8 lg:pb-48">
@@ -42,8 +41,7 @@ export function Split({ d, pro, skills }: { d: Dictionary["landing"]["split"]; p
         <Reveal className="bg-field p-6 text-on-field sm:p-10">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <h3 className="display flex items-center gap-3 text-head">
-              {d.proTitle.replace(" Pro", "")}
-              <ProBadge className="text-[0.6em]" />
+              {d.proTitle}
             </h3>
             <span className="font-semibold">{d.proTag}</span>
           </div>

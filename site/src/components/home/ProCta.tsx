@@ -2,7 +2,7 @@ import { Mark } from "@/components/Logo";
 import type { Dictionary } from "@/i18n/pt";
 import { BuyButton } from "./ProSection";
 
-/** Fecho da home: campo vermelhão, o preço e o link da Agensi. */
+/** Fecho da home: campo vermelhão, os módulos e o link de instalação. */
 export function ProCta({ d, pro }: { d: Dictionary["landing"]["cta"]; pro: Dictionary["pro"] }) {
   return (
     <section aria-labelledby="comprar-pro" className="bg-signal text-on-signal">

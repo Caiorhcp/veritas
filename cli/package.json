@@ -1,6 +1,6 @@
 {
   "name": "create-veritas",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Cria um projeto que já funciona, com as convenções essenciais do Veritas escritas dentro dele (.veritas/, AGENTS.md, CLAUDE.md).",
   "license": "MIT",
   "author": "Caio Gonçalves <caiorhcp12@gmail.com>",
