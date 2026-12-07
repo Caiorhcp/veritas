@@ -44,7 +44,8 @@
       ],
       "description": "Direção de arte para página pública (landing, portfólio, site de produto), sem cara de site feito por IA. MIT, por Leonxlnx.",
       "homepage": "https://github.com/Leonxlnx/taste-skill",
-      "license": "MIT"
+      "license": "MIT",
+      "strict": false
     },
     {
       "name": "mattpocock-skills",
@@ -73,7 +74,8 @@
       ],
       "description": "Skills da Vercel: performance e composição em React e Next.js, View Transitions, React Native, deploy e otimização na Vercel, diretrizes de interface. MIT.",
       "homepage": "https://github.com/vercel-labs/agent-skills",
-      "license": "MIT"
+      "license": "MIT",
+      "strict": false
     }
   ]
 }
