@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/skills">):
   return pageMeta(lang, "/skills", d.seo.skills[0], d.seo.skills[1]);
 }
 
-const GROUPS = ["frontend", "backend", "mobile", "geral", "processo", "manual"] as const;
+const GROUPS = ["geral", "convencoes", "blueprint", "especialista", "frontend", "backend", "mobile", "processo", "manual"] as const;
 const groupOf = (s: Skill) => (s.manual ? "manual" : s.scope);
 
 export default async function SkillsPage({ params }: PageProps<"/[lang]/skills">) {

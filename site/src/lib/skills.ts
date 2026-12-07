@@ -7,7 +7,7 @@ import { repoFile } from "./site";
 // As skills moram no plugin, ao lado do site no mesmo repositório; são lidas só no build.
 const ROOT = path.join(process.cwd(), "..", "plugin", "skills");
 
-export type Scope = "geral" | "processo" | "frontend" | "backend" | "mobile";
+export type Scope = "geral" | "convencoes" | "blueprint" | "especialista" | "processo" | "frontend" | "backend" | "mobile";
 
 export type Heading = { depth: number; text: string; id: string };
 
