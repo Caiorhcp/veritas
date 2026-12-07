@@ -1,0 +1,7 @@
+{% comment %}
+Atom de botão.
+Parâmetros: label (obrigatório); type "submit"|"button" (padrão submit);
+            variant "primary"|"ghost"|"danger" (padrão primary).
+Uso:        {% include "components/atoms/_button.html" with label="Save" only %}
+{% endcomment %}
+<button type="{{ type|default:'submit' }}" class="btn btn-{{ variant|default:'primary' }}">{{ label }}</button>

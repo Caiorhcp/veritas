@@ -5,7 +5,7 @@ import { basename, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 import {
-  MissingAnswer, PRO_URL, VERSION, answer, copyTemplate, detectStacks, loadCatalog, resolveSkills, stackTemplates, writeVeritas,
+  MissingAnswer, PLUGIN_URL, VERSION, answer, copyTemplate, detectStacks, loadCatalog, resolveSkills, stackTemplates, writeVeritas,
 } from './lib.ts';
 
 const MSG = {
@@ -45,7 +45,7 @@ Opções:
     inited: (s: string) => `\nPronto: .veritas/ (${s}), AGENTS.md e CLAUDE.md.`,
     unknownCmd: (c: string) => `Comando desconhecido: ${c}`,
     hasTemplate: 'tem template para create-veritas new',
-    pro: `Convenções por stack e blueprints completos: Veritas Pro, ${PRO_URL}`,
+    pro: `Blueprints de projeto inteiro e módulos de especialista: plugin do Veritas para Claude Code, ${PLUGIN_URL}`,
   },
   en: {
     help: `create-veritas ${VERSION}
@@ -83,7 +83,7 @@ Options:
     inited: (s: string) => `\nDone: .veritas/ (${s}), AGENTS.md and CLAUDE.md.`,
     unknownCmd: (c: string) => `Unknown command: ${c}`,
     hasTemplate: 'has a template for create-veritas new',
-    pro: `Stack conventions and full blueprints: Veritas Pro, ${PRO_URL}`,
+    pro: `Whole-project blueprints and specialist modules: the Veritas plugin for Claude Code, ${PLUGIN_URL}`,
   },
 };
 

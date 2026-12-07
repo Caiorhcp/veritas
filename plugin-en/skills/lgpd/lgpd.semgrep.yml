@@ -1,0 +1,75 @@
+# Semgrep rules for the veritas-en:lgpd skill. Copy to .semgrep/lgpd.yml in the project.
+# Checked on 2026-09-23 (Semgrep 1.178): they catch the 10 example cases and
+# give no false positive on the clean cases (Decimal(request.POST['x']),
+# Form(request.POST), cliente.email_verificado). On a real Django project they
+# gave 12 findings: 11 true and 1 WhatsApp link (`send?phone=`), which is
+# WhatsApp's own format. That case is marked with `# nosemgrep`.
+rules:
+  - id: lgpd-dado-pessoal-em-log-python
+    message: >-
+      Possible personal data in a log or print ($X). Log the internal identifier, never the
+      data (veritas-en:lgpd, "Logs").
+    severity: ERROR
+    languages: [python]
+    patterns:
+      - pattern-either:
+          - patterns:
+              - pattern: $LOG.$M(..., <... $X ...>, ...)
+              - metavariable-regex:
+                  metavariable: $LOG
+                  regex: ^(logging|logger|log|_logger|LOGGER)$
+          - pattern: print(..., <... $X ...>, ...)
+      - metavariable-regex:
+          metavariable: $X
+          regex: (?i)^(.*\.)?(cpf|cnpj|rg|email|e_mail|telefone|celular|phone|senha|password|token|data_nascimento|birth_date|endereco|address|cartao|card_number)$
+  - id: lgpd-request-inteiro-em-log-python
+    message: Whole request body in a log. It carries what the user typed, personal data included (veritas-en:lgpd, "Logs").
+    severity: ERROR
+    languages: [python]
+    patterns:
+      - pattern-either:
+          - patterns:
+              - pattern-either:
+                  - pattern: $LOG.$M(..., request.$A, ...)
+                  - pattern: $LOG.$M(..., f"...{request.$A}...", ...)
+              - metavariable-regex:
+                  metavariable: $LOG
+                  regex: ^(logging|logger|log|_logger|LOGGER)$
+          - pattern: print(..., request.$A, ...)
+          - pattern: print(..., f"...{request.$A}...", ...)
+      - metavariable-regex:
+          metavariable: $A
+          regex: ^(data|POST|GET|body|FILES)$
+  - id: lgpd-serializer-todos-os-campos
+    message: >-
+      Serializer or form with every field of the model. The API starts exposing every new field
+      added to the model (LGPD art. 6, III, necessity). List the fields (veritas-en:lgpd, "API").
+    severity: WARNING
+    languages: [python]
+    patterns:
+      - pattern-inside: |
+          class Meta:
+            ...
+      - pattern: fields = "__all__"
+  - id: lgpd-dado-pessoal-em-log-js
+    message: >-
+      Possible personal data in a log ($X). Log the internal identifier, never the data
+      (veritas-en:lgpd, "Logs").
+    severity: ERROR
+    languages: [typescript, javascript]
+    patterns:
+      - pattern: $LOG.$M(..., <... $X ...>, ...)
+      - metavariable-regex:
+          metavariable: $LOG
+          regex: ^(logger|log|console)$
+      - metavariable-regex:
+          metavariable: $X
+          regex: (?i)^(.*\.)?(cpf|cnpj|rg|email|telefone|celular|phone|senha|password|token|dataNascimento|birthDate|endereco|address|cardNumber)$
+  - id: lgpd-dado-pessoal-na-url
+    message: >-
+      Personal data in a query string. URLs go to server logs, proxies, browser history
+      and analytics. Send it in the request body (veritas-en:lgpd, "URLs").
+    severity: ERROR
+    languages: [python, typescript, javascript]
+    patterns:
+      - pattern-regex: (?i)[?&](cpf|cnpj|email|telefone|celular|phone|senha|password|token)=

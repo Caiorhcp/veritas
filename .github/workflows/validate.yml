@@ -1,12 +1,12 @@
 name: validate
 
-# Fica na raiz do repositório (.github/workflows/); o plugin mora em plugin/.
+# Fica na raiz do repositório (.github/workflows/); o plugin mora em plugin/ (português) e plugin-en/ (inglês).
 on:
   pull_request:
-    paths: [plugin/**, .claude-plugin/**]
+    paths: [plugin/**, plugin-en/**, .claude-plugin/**]
   push:
     branches: [main]
-    paths: [plugin/**, .claude-plugin/**]
+    paths: [plugin/**, plugin-en/**, .claude-plugin/**]
 
 defaults:
   run:
@@ -21,11 +21,14 @@ jobs:
       - run: uv sync
       - run: uv run pytest tests/ -v
       - run: uv run python tools/validate_skills.py skills
+      - run: uv run python tools/validate_skills.py ../plugin-en/skills
       - run: uv run python tools/validate_skills.py docs
       # Validador oficial do Claude Code: manifesto, skills e hooks. Pega o que
       # quebrou a v0.5.0 (hooks.json sem o envelope "hooks"), que o nosso não via.
       - run: npm install -g @anthropic-ai/claude-code
       - run: claude plugin validate .claude-plugin/plugin.json
+      - run: claude plugin validate ../plugin-en/.claude-plugin/plugin.json
+      - run: claude plugin validate ..
       # Regras Semgrep da skill lgpd contra os casos de tests/lgpd/. O `--test`
       # exige regra e casos com o mesmo nome na mesma pasta.
       - name: regras semgrep da lgpd

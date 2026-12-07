@@ -15,13 +15,14 @@ aqui há tempo, num `CLAUDE.md` que cada projeto tinha diferente, e numa pasta d
 contextos que você copiava na mão. Resultado: o Claude gerava código que passava
 no code review de um jeito e reprovava no de outro.
 
-Agora é um plugin só, grátis, com o essencial. Você instala uma vez. Quando
+Agora é um plugin só, grátis. Você instala uma vez. Quando
 mexe em dado pessoal, a de LGPD entra junto; num sistema legado, a de projeto
 existente.
 
-As convenções por stack (Django, Next.js, Vite, NestJS, React Native, Python,
-Bun + Hono) e de design, os blueprints de produção e os módulos de especialista
-estão no [Veritas Pro](https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent) (US$ 5, pagamento único).
+Vêm junto as convenções por stack (Django, Next.js, Vite, NestJS, React Native,
+Python, Bun + Hono) e de design, os blueprints que montam um projeto inteiro e os
+módulos de especialista. Tudo grátis, licença MIT. Em inglês, instale o
+`veritas-en`.
 
 ---
 
@@ -129,6 +130,15 @@ cinco jeitos defensáveis e usar o que o time escolheu.
 | `lgpd` | código com dado pessoal (CPF, saúde, contato, financeiro), log, exportação, integração com terceiro, dado exposto. Também impede que dado real vá para card, PR, prompt ou máquina de dev |
 | `clickup` | pegar uma task pelo card, critérios de aceite, relatório de fechamento |
 | `docs-oficiais` | dúvida de API de uma lib, erro de função removida, upgrade de versão |
+| `convencoes` | tela, componente, endpoint ou módulo em Next.js, Vite, NestJS, Django, React Native, Python ou Bun + Hono; cores, tipografia, responsividade e revisão de design |
+| `nextjs-blueprint` | projeto Next.js inteiro: do zero, endurecer para produção, design system, decisão de arquitetura ou migração |
+| `vite-api-blueprint` | projeto React + Vite com API Bun + Hono ou NestJS inteiro: do zero, endurecer para produção, design system, decisão de arquitetura ou migração |
+| `django-blueprint` | projeto Django inteiro: do zero, endurecer para produção, design system, decisão de arquitetura ou migração |
+| `react-native-blueprint` | projeto React Native com Expo inteiro: do zero, endurecer para produção, design system, decisão de arquitetura ou migração |
+| `lgpd-auditoria` | auditoria de privacidade do código inteiro, mapa de dados pessoais, direitos do titular, incidente para a ANPD |
+| `stripe-assinaturas` | assinaturas, créditos, webhooks, portal do cliente, Pix e boleto |
+| `seo-local` | aparecer no Google numa cidade, páginas de unidade, JSON-LD, Perfil da Empresa |
+| `economia-de-tokens` | sessão lenta, cara ou que esquece; limite de uso estourando |
 
 Quatro só rodam quando você chama: `/veritas:ajuda`, `/veritas:atualizar`,
 `/veritas:buscar-skills` e `/veritas:ambiente`, que confere as ferramentas da
@@ -186,8 +196,8 @@ quatro.
 
 ### A minha stack não está aqui
 
-As convenções por stack estão no [Veritas Pro](https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent). Se a sua faz falta
-lá também, abra uma issue.
+As convenções por stack estão na skill `convencoes`. Se a sua faz falta, abra
+uma issue.
 
 ---
 

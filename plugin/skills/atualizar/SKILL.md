@@ -114,7 +114,7 @@ isso vai em `falta você fazer`.
 **Cowork, ou sem `claude` no PATH:**
 
 ```bash
-gh release download --repo Caiorhcp/veritas --pattern "*.plugin" --clobber
+gh release download --repo Caiorhcp/veritas --pattern "veritas.plugin" --clobber
 ```
 
 O download entrega o arquivo; quem instala é a pessoa, arrastando para uma
@@ -155,7 +155,7 @@ VERITAS — atualização
     1. No seu terminal:
        gh release view --repo Caiorhcp/veritas
     2. Se houver versão mais nova:
-       gh release download --repo Caiorhcp/veritas --pattern "*.plugin"
+       gh release download --repo Caiorhcp/veritas --pattern "veritas.plugin"
     3. Arrastar o .plugin para uma conversa e instalar por cima
 ```
 

@@ -1,8 +1,8 @@
 {
   "name": "veritas",
   "displayName": "Veritas",
-  "version": "3.0.0",
-  "description": "O essencial de engenharia do Veritas: princípios, LGPD, projeto existente, mapa do código e docs oficiais. Instala junto o Ponytail e o Graphify. Convenções por stack e de design no Veritas Pro.",
+  "version": "4.0.0",
+  "description": "Engenharia para agentes de código, em português e grátis: princípios, LGPD, projeto existente, mapa do código, docs oficiais, convenções por stack e de design, blueprints de projeto inteiro (Next.js, Vite + API, Django, React Native) e módulos de especialista (auditoria LGPD, Stripe, SEO local, economia de tokens). Instala junto Ponytail, Graphify, Taste, as skills do Matt Pocock e as da Vercel.",
   "author": {
     "name": "Caio Gonçalves",
     "email": "caiorhcp12@gmail.com"
@@ -12,6 +12,9 @@
   "license": "MIT",
   "dependencies": [
     "ponytail",
-    "graphify"
+    "graphify",
+    "taste-skill",
+    "mattpocock-skills",
+    "vercel-agent-skills"
   ]
 }

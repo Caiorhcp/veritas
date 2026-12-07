@@ -1,0 +1,12 @@
+{% comment %}
+Molecule de campo de form: label, widget, ajuda e erro, ligados para leitores de tela.
+Parâmetros: field (obrigatório, um BoundField).
+Uso:        {% include "components/molecules/_field.html" with field=form.name only %}
+O Django põe aria-describedby e aria-invalid no widget; os ids abaixo batem com eles.
+{% endcomment %}
+<div class="field">
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {{ field }}
+  {% if field.help_text %}<p class="field-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}
+  {% if field.errors %}<p class="field-error" id="{{ field.auto_id }}_error">{{ field.errors|join:" " }}</p>{% endif %}
+</div>

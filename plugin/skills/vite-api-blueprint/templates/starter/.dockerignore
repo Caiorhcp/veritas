@@ -1,0 +1,7 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.local
+.git
+apps/web/playwright-report
+apps/web/test-results

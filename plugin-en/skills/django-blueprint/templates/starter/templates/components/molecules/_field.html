@@ -1,0 +1,12 @@
+{% comment %}
+Form field molecule: label, widget, help text and error, wired for screen readers.
+Params: field (required, a BoundField).
+Usage:  {% include "components/molecules/_field.html" with field=form.name only %}
+Django adds aria-describedby and aria-invalid to the widget; the ids below match them.
+{% endcomment %}
+<div class="field">
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {{ field }}
+  {% if field.help_text %}<p class="field-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}
+  {% if field.errors %}<p class="field-error" id="{{ field.auto_id }}_error">{{ field.errors|join:" " }}</p>{% endif %}
+</div>

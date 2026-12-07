@@ -1,0 +1,154 @@
+# Colour tokens — example palette and code per stack
+
+Supporting file for the `colors` guide. The palette below is a measured example, not
+the house palette: each project derives its own through the steps in `GUIDE.md`.
+
+## Example palette
+
+Idea: 60/30 in a slate blue (hue ~205°), accent in a burnt orange (hue ~20°,
+almost opposite). Neutrals pulled towards the blue.
+
+| Token | Light | Dark |
+|---|---|---|
+| `bg` | `#F4F6F8` | `#0E161D` |
+| `surface` | `#E4EAF0` | `#1A2631` |
+| `text` | `#16212B` | `#E5ECF1` |
+| `muted` | `#4D5D6C` | `#A0B0BD` |
+| `border` | `#6E7F8D` | `#647786` |
+| `accent` | `#A63D0E` | `#F0935A` |
+| `accent-contrast` | `#FFFFFF` | `#1F1006` |
+| `success` | `#176B36` | `#5CC487` |
+| `warning` | `#8F5A06` | `#E8B04B` |
+| `danger` | `#B42318` | `#F2817A` |
+
+In the dark theme the accent got lighter and less saturated, and the text on it
+became near-black: white on `#F0935A` would not reach 4.5:1.
+
+### Measured contrast
+
+Measured with `node contrast.mjs` (WCAG 2.2 formula) on 2026-11-12.
+
+| Pair | Light | Dark | Minimum |
+|---|---|---|---|
+| `text` / `bg` | 15.07 | 15.29 | 4.5 |
+| `text` / `surface` | 13.47 | 12.89 | 4.5 |
+| `muted` / `bg` | 6.26 | 8.20 | 4.5 |
+| `muted` / `surface` | 5.59 | 6.91 | 4.5 |
+| `accent` / `bg` (link) | 5.88 | 7.84 | 4.5 |
+| `accent` / `surface` | 5.26 | 6.61 | 4.5 |
+| `accent-contrast` / `accent` (button) | 6.37 | 7.95 | 4.5 |
+| `border` / `bg` | 3.81 | 3.93 | 3 |
+| `border` / `surface` | 3.41 | 3.31 | 3 |
+| `success` / `bg` | 6.07 | 8.43 | 4.5 |
+| `success` / `surface` | 5.43 | 7.10 | 4.5 |
+| `warning` / `bg` | 5.34 | 9.33 | 4.5 |
+| `warning` / `surface` | 4.77 | 7.87 | 4.5 |
+| `danger` / `bg` | 6.07 | 7.12 | 4.5 |
+| `danger` / `surface` | 5.42 | 6.00 | 4.5 |
+
+The focus ring uses `accent`: 5.88 (light) and 7.84 (dark) against `bg`, above the
+3:1 for a focus indicator.
+
+The first draft had `accent` `#B8430F`: it gave 4.50 on `surface`, right on the
+line, and it was darkened. That is what measuring is for.
+
+## Vite e Next.js — Tailwind v4
+
+In the global CSS (`src/index.css` in Vite, `src/app/globals.css` in Next):
+
+```css
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #F4F6F8;
+  --color-surface: #E4EAF0;
+  --color-text: #16212B;
+  --color-muted: #4D5D6C;
+  --color-border: #6E7F8D;
+  --color-accent: #A63D0E;
+  --color-accent-contrast: #FFFFFF;
+  --color-success: #176B36;
+  --color-warning: #8F5A06;
+  --color-danger: #B42318;
+}
+
+/* Dark: follows the system, and data-theme on <html> forces the manual choice. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #0E161D;
+    --color-surface: #1A2631;
+    --color-text: #E5ECF1;
+    --color-muted: #A0B0BD;
+    --color-border: #647786;
+    --color-accent: #F0935A;
+    --color-accent-contrast: #1F1006;
+    --color-success: #5CC487;
+    --color-warning: #E8B04B;
+    --color-danger: #F2817A;
+  }
+}
+:root[data-theme="dark"] { /* the same values as the block above */ }
+
+body { background: var(--color-bg); color: var(--color-text); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+```
+
+In the component: `className="bg-surface text-text border-border"`,
+`className="bg-accent text-accent-contrast"`. Never `bg-orange-700`.
+
+With shadcn/ui, its tokens (`--background`, `--primary`...) point to these:
+`--primary: var(--color-accent)`. One name per role, one value per theme.
+
+## CSS without Tailwind
+
+The same values on `:root` with short names (`--bg`, `--surface`...) and the same
+dark block. The component uses `var(--surface)`.
+
+## React Native / Expo
+
+`src/theme/colors.ts`:
+
+```ts
+export const light = {
+  bg: '#F4F6F8', surface: '#E4EAF0', text: '#16212B', muted: '#4D5D6C',
+  border: '#6E7F8D', accent: '#A63D0E', accentContrast: '#FFFFFF',
+  success: '#176B36', warning: '#8F5A06', danger: '#B42318',
+} as const;
+
+export const dark: typeof light = {
+  bg: '#0E161D', surface: '#1A2631', text: '#E5ECF1', muted: '#A0B0BD',
+  border: '#647786', accent: '#F0935A', accentContrast: '#1F1006',
+  success: '#5CC487', warning: '#E8B04B', danger: '#F2817A',
+};
+```
+
+`src/theme/useColors.ts`:
+
+```ts
+import { useColorScheme } from 'react-native';
+import { light, dark } from './colors';
+
+export const useColors = () => (useColorScheme() === 'dark' ? dark : light);
+```
+
+In the component, `const c = useColors()` and a `StyleSheet` with `c.surface`. With
+NativeWind, the same names go into `tailwind.config` and the dark theme through
+NativeWind's dark mode strategy. `StatusBar` follows the theme.
+
+## Django templates
+
+In `base.html` (or the CSS it loads, in `static/css/`):
+
+```html
+<style>
+  :root { --bg: #F4F6F8; --surface: #E4EAF0; --text: #16212B; /* ... */ }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #0E161D; /* ... */ }
+  }
+  :root[data-theme="dark"] { --bg: #0E161D; /* ... */ }
+</style>
+```
+
+A component (`templates/components/...`) uses only `var(--...)` or the classes
+generated by `@theme`, if the project uses Tailwind. See
+[django-templates](../django-templates/GUIDE.md) for where component CSS lives.

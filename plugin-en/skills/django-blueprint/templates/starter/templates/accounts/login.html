@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Acme{% endblock %}
+{% block content %}
+<div class="card mx-auto max-w-sm space-y-4">
+  <h1 class="text-xl font-semibold">Sign in</h1>
+  <form method="post" class="space-y-3" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<p class="field-error" role="alert">{{ form.non_field_errors|join:" " }}</p>{% endif %}
+    {% include "components/molecules/_field.html" with field=form.username only %}
+    {% include "components/molecules/_field.html" with field=form.password only %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% include "components/atoms/_button.html" with label="Sign in" only %}
+  </form>
+  <p class="text-sm">No account? <a class="link" href="{% url 'accounts:signup' %}">Create one</a></p>
+</div>
+{% endblock %}

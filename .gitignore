@@ -16,3 +16,7 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# Templates das skills: exemplos de ambiente, só com valores locais de exemplo.
+!.env.example
+!plugin*/skills/*/templates/**/.env.test

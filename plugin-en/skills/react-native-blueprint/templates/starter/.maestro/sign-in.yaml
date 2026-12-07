@@ -1,0 +1,18 @@
+# Maestro e2e flow. Runs against a development or preview build on a simulator/emulator:
+#   maestro test .maestro/
+# Needs a reachable API with this test user. Not executed in the blueprint's own test run.
+appId: com.acme.mobile.preview
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Welcome back"
+- tapOn:
+    id: "email"
+- inputText: "e2e@example.com"
+- tapOn:
+    id: "password"
+- inputText: "correct horse battery"
+- tapOn: "Sign in"
+- assertVisible: "Projects"
+- tapOn: "Sign out"
+- assertVisible: "Welcome back"

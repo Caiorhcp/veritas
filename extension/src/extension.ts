@@ -139,7 +139,7 @@ async function cmdNewProject(): Promise<void> {
 
   const install = t('Rodar npm install');
   const open = t('Abrir pasta');
-  const choice = await vscode.window.showInformationMessage(t('Projeto criado em {0}. Convenções por stack e blueprints completos: Veritas Pro (agensi.io).', dir), install, open);
+  const choice = await vscode.window.showInformationMessage(t('Projeto criado em {0}. Blueprints de projeto inteiro e módulos de especialista: plugin do Veritas para Claude Code (github.com/Caiorhcp/veritas).', dir), install, open);
   if (choice === install) {
     const term = vscode.window.createTerminal({ name: 'Veritas: npm install', cwd: dir });
     term.show();

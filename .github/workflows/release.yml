@@ -6,7 +6,7 @@ name: release
 on:
   push:
     branches: [main]
-    paths: [plugin/.claude-plugin/plugin.json]
+    paths: [plugin/.claude-plugin/plugin.json, plugin-en/.claude-plugin/plugin.json]
 
 permissions:
   contents: write
@@ -25,6 +25,7 @@ jobs:
       - run: uv sync
       - run: uv run pytest tests/ -v
       - run: uv run python tools/validate_skills.py skills
+      - run: uv run python tools/validate_skills.py ../plugin-en/skills
       - name: Empacotar e publicar
         env:
           GH_TOKEN: ${{ github.token }}
@@ -35,4 +36,4 @@ jobs:
             exit 0
           fi
           uv run python tools/empacotar.py
-          gh release create "v$V" dist/veritas.plugin --title "v$V" --generate-notes
+          gh release create "v$V" dist/veritas.plugin dist/veritas-en.plugin --title "v$V" --generate-notes

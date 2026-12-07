@@ -1,0 +1,8 @@
+.env
+.venv
+.git
+node_modules
+staticfiles
+media
+tests
+**/__pycache__

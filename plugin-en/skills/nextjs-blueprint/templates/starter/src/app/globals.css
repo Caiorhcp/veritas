@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. Two layers:
+  1. Raw values on :root, swapped for dark mode (system preference by default,
+     or forced with data-theme="light" | "dark" on <html>).
+  2. @theme inline maps them to Tailwind names, so `bg-surface` or `text-fg`
+     follow the theme without any `dark:` prefix in components.
+  Color budget 60-30-10: bg/surface ~60%, fg/border/muted ~30%, primary ~10%.
+*/
+
+:root {
+  --bg: oklch(0.985 0.002 250);
+  --surface: oklch(1 0 0);
+  --muted: oklch(0.955 0.004 250);
+  --border: oklch(0.88 0.006 250);
+  --fg: oklch(0.22 0.015 255);
+  --fg-muted: oklch(0.48 0.015 255);
+  --primary: oklch(0.52 0.17 262);
+  --primary-hover: oklch(0.46 0.17 262);
+  --on-primary: oklch(0.99 0 0);
+  --danger: oklch(0.55 0.2 27);
+  --on-danger: oklch(0.99 0 0);
+  --focus: oklch(0.6 0.17 262);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: oklch(0.17 0.01 255);
+    --surface: oklch(0.21 0.012 255);
+    --muted: oklch(0.26 0.012 255);
+    --border: oklch(0.34 0.012 255);
+    --fg: oklch(0.95 0.005 250);
+    --fg-muted: oklch(0.72 0.01 250);
+    --primary: oklch(0.7 0.14 262);
+    --primary-hover: oklch(0.76 0.12 262);
+    --on-primary: oklch(0.18 0.02 262);
+    --danger: oklch(0.68 0.18 27);
+    --on-danger: oklch(0.18 0.02 27);
+    --focus: oklch(0.75 0.13 262);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: oklch(0.17 0.01 255);
+  --surface: oklch(0.21 0.012 255);
+  --muted: oklch(0.26 0.012 255);
+  --border: oklch(0.34 0.012 255);
+  --fg: oklch(0.95 0.005 250);
+  --fg-muted: oklch(0.72 0.01 250);
+  --primary: oklch(0.7 0.14 262);
+  --primary-hover: oklch(0.76 0.12 262);
+  --on-primary: oklch(0.18 0.02 262);
+  --danger: oklch(0.68 0.18 27);
+  --on-danger: oklch(0.18 0.02 27);
+  --focus: oklch(0.75 0.13 262);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  --color-focus: var(--focus);
+}
+
+@theme {
+  /* Type scale: ratio ~1.25 from a 16px base; line heights shrink as size grows. */
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.5625rem;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 1.953rem;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 2.441rem;
+  --text-3xl--line-height: 1.15;
+
+  /* 4px grid: every spacing utility is a multiple of this (p-4 = 16px). */
+  --spacing: 0.25rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.06);
+  --shadow-md: 0 4px 12px oklch(0 0 0 / 0.08);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}

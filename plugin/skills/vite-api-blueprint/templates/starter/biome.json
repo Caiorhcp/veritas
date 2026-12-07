@@ -1,0 +1,8 @@
+{
+  "files": {
+    "includes": ["**", "!**/dist", "!**/drizzle/meta", "!**/playwright-report", "!**/test-results"]
+  },
+  "css": { "parser": { "tailwindDirectives": true } },
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "linter": { "rules": { "preset": "recommended" } }
+}

@@ -215,8 +215,8 @@ React Native, view transitions, revisão de UI e deploy na Vercel.
 **Decisão da casa (2026-10-14): pré-requisito do front.** Pela mesma regra do
 ponytail, não são copiadas para dentro do banco: cada um instala do original.
 As convenções de stack e de design que decidem quando cada uma entra e quem
-vence estão no Veritas Pro
-(https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent).
+vence estão na skill `convencoes` do Veritas. Desde a 4.0, o marketplace do
+Veritas instala o Taste junto, direto do repositório do autor.
 
 **Como instalar.** No Cowork, cada skill vem como `.skill` e se instala com
 "Save skill". No Claude Code:

@@ -1,0 +1,20 @@
+{
+  "name": "veritas-en",
+  "displayName": "Veritas (English)",
+  "version": "4.0.0",
+  "description": "Engineering for coding agents, free and in English: principles, LGPD privacy, existing projects, code map, official docs, stack and design conventions, whole-project blueprints (Next.js, Vite + API, Django, React Native) and specialist modules (LGPD audit, Stripe, local SEO, token economy). Installs Ponytail, Graphify, Taste, Matt Pocock's skills and Vercel's skills with it.",
+  "author": {
+    "name": "Caio Gonçalves",
+    "email": "caiorhcp12@gmail.com"
+  },
+  "homepage": "https://github.com/Caiorhcp/veritas",
+  "repository": "https://github.com/Caiorhcp/veritas",
+  "license": "MIT",
+  "dependencies": [
+    "ponytail",
+    "graphify",
+    "taste-skill",
+    "mattpocock-skills",
+    "vercel-agent-skills"
+  ]
+}

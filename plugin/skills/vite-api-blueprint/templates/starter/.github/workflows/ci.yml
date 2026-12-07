@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: acme_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/acme_test
+      WEB_ORIGIN: http://localhost:4173
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run typecheck
+      - run: bun run test
+      - run: bun run build
+      - name: Falha se o schema mudou sem migration commitada
+        working-directory: apps/api
+        run: bunx drizzle-kit generate && git diff --exit-code -- drizzle && test -z "$(git status --porcelain drizzle)"
+      - name: Ponta a ponta
+        working-directory: apps/web
+        run: |
+          bunx playwright install --with-deps chromium
+          bun run --cwd ../api db:migrate
+          bun run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: apps/web/playwright-report

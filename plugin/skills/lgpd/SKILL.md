@@ -128,6 +128,8 @@ DPA com operadores, canal de direitos do titular, encarregado): use o
 `lgpd-skills` (terceiro, MIT), instalado do original. Veja
 `docs/FERRAMENTAS.md` no repositório do Veritas.
 
+Para auditar a privacidade do código inteiro, use `veritas:lgpd-auditoria`.
+
 ## Origem
 
 Banco de skills do Veritas, skill `lgpd`. Criada em

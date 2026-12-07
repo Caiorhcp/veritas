@@ -4,12 +4,17 @@
     "name": "Caio Gonçalves",
     "email": "caiorhcp12@gmail.com"
   },
-  "description": "O essencial de engenharia do Veritas, com Ponytail e Graphify, para agentes de código",
+  "description": "Veritas, grátis e MIT, em português (veritas) e inglês (veritas-en), com os plugins de terceiros que ele instala junto, sempre do repositório original. / Veritas, free and MIT, in Portuguese (veritas) and English (veritas-en), with the third-party plugins it installs, always from the original repository.",
   "plugins": [
     {
       "name": "veritas",
       "source": "./plugin",
-      "description": "Skills essenciais grátis: princípios, LGPD, projeto existente, mapa do código, docs oficiais. Instala junto o Ponytail e o Graphify. Convenções por stack e de design, blueprints de produção e módulos de especialista: Veritas Pro (https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent)."
+      "description": "Engenharia para agentes de código, em português e grátis: princípios, LGPD, projeto existente, mapa do código, docs oficiais, convenções por stack e de design, blueprints de projeto inteiro (Next.js, Vite + API, Django, React Native) e módulos de especialista (auditoria LGPD, Stripe, SEO local, economia de tokens). Instala junto Ponytail, Graphify, Taste, as skills do Matt Pocock e as da Vercel."
+    },
+    {
+      "name": "veritas-en",
+      "source": "./plugin-en",
+      "description": "Engineering for coding agents, free and in English: principles, LGPD privacy, existing projects, code map, official docs, stack and design conventions, whole-project blueprints (Next.js, Vite + API, Django, React Native) and specialist modules (LGPD audit, Stripe, local SEO, token economy). Installs Ponytail, Graphify, Taste, Matt Pocock's skills and Vercel's skills with it."
     },
     {
       "name": "ponytail",
@@ -27,6 +32,48 @@
       "description": "Grafo de conhecimento do código e dos documentos do projeto. Skill oficial do Graphify (Graphify Labs, Apache-2.0), empacotada sem alterações.",
       "homepage": "https://github.com/Graphify-Labs/graphify",
       "license": "Apache-2.0"
+    },
+    {
+      "name": "taste-skill",
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/taste-skill"
+      },
+      "skills": [
+        "./skills/taste-skill"
+      ],
+      "description": "Direção de arte para página pública (landing, portfólio, site de produto), sem cara de site feito por IA. MIT, por Leonxlnx.",
+      "homepage": "https://github.com/Leonxlnx/taste-skill",
+      "license": "MIT"
+    },
+    {
+      "name": "mattpocock-skills",
+      "source": {
+        "source": "github",
+        "repo": "mattpocock/skills"
+      },
+      "description": "Skills de engenharia e produtividade do Matt Pocock: grill, TDD, triage, spec, tickets, debug, revisão, arquitetura. MIT.",
+      "homepage": "https://github.com/mattpocock/skills",
+      "license": "MIT"
+    },
+    {
+      "name": "vercel-agent-skills",
+      "source": {
+        "source": "github",
+        "repo": "vercel-labs/agent-skills"
+      },
+      "skills": [
+        "./skills/react-best-practices",
+        "./skills/composition-patterns",
+        "./skills/react-view-transitions",
+        "./skills/react-native-skills",
+        "./skills/deploy-to-vercel",
+        "./skills/vercel-optimize",
+        "./skills/web-design-guidelines"
+      ],
+      "description": "Skills da Vercel: performance e composição em React e Next.js, View Transitions, React Native, deploy e otimização na Vercel, diretrizes de interface. MIT.",
+      "homepage": "https://github.com/vercel-labs/agent-skills",
+      "license": "MIT"
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "description": "Says when a new Veritas version is published. Installs nothing.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/check-version.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

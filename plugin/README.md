@@ -9,9 +9,11 @@ A ideia é simples: o agente para de escolher entre cinco jeitos defensáveis de
 fazer a mesma coisa e usa o que foi decidido — camadas, libs, proibições e
 como testar.
 
-Convenções por stack (Next.js, Vite, NestJS, Django, React Native, Python,
-Bun + Hono) e de design, blueprints de produção e módulos de especialista
-estão no **[Veritas Pro](https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent)** (US$ 5, pagamento único).
+Vem tudo junto e grátis: as convenções por stack (Next.js, Vite, NestJS,
+Django, React Native, Python, Bun + Hono) e de design, os blueprints que montam
+um projeto inteiro e os módulos de especialista (auditoria LGPD, Stripe, SEO
+local, economia de tokens). Existe também a versão em inglês, o plugin
+`veritas-en`.
 
 Guia de uso: [`docs/COMO-USAR.md`](docs/COMO-USAR.md).
 
@@ -26,6 +28,15 @@ Guia de uso: [`docs/COMO-USAR.md`](docs/COMO-USAR.md).
 | `projeto-existente` | geral | autoral |
 | `lgpd` | geral | Lei 13.709/2018 e Res. CD/ANPD 15/2024 |
 | `docs-oficiais` | geral | Firecrawl CLI 1.24.4 |
+| `convencoes` | stack e design | autoral |
+| `nextjs-blueprint` | blueprint | autoral, starter testado |
+| `vite-api-blueprint` | blueprint | autoral, starter testado |
+| `django-blueprint` | blueprint | autoral, starter testado |
+| `react-native-blueprint` | blueprint | autoral, starter testado |
+| `lgpd-auditoria` | especialista | Lei 13.709/2018 |
+| `stripe-assinaturas` | especialista | autoral |
+| `seo-local` | especialista | autoral |
+| `economia-de-tokens` | especialista | autoral |
 | `clickup` | processo | autoral |
 | `executar-tasks` | processo, **só por `/`** | autoral |
 | `ajuda` | geral, **só por `/`** | autoral |
@@ -52,7 +63,18 @@ As skills marcadas **só por `/`** rodam quando você chama (`/veritas:ajuda`,
 /plugin install veritas@veritas
 ```
 
-Junto com o Veritas vêm o [Ponytail](https://github.com/DietrichGebert/ponytail), de [Dietrich Gebert](https://github.com/DietrichGebert) (MIT), instalado direto do repositório do autor, e o [Graphify](https://github.com/Graphify-Labs/graphify), da Graphify Labs (Apache-2.0), cuja skill oficial o Veritas empacota sem alterações. Quando usar cada um: skill `mapa-do-codigo`.
+Em inglês: `/plugin install veritas-en@veritas`.
+
+Junto com o Veritas vêm, sempre do repositório de cada autor e sem cópia aqui:
+
+- [Ponytail](https://github.com/DietrichGebert/ponytail), de Dietrich Gebert (MIT): a menor mudança que resolve.
+- [Graphify](https://github.com/Graphify-Labs/graphify), da Graphify Labs (Apache-2.0): grafo do código. A skill oficial vem empacotada sem alterações em `plugins/graphify/`, porque o Graphify não publica plugin.
+- [Taste](https://github.com/Leonxlnx/taste-skill), de Leonxlnx (MIT): direção de arte de página pública.
+- [Skills do Matt Pocock](https://github.com/mattpocock/skills) (MIT): grill, TDD, triage, spec, tickets, debug, revisão.
+- [Skills da Vercel](https://github.com/vercel-labs/agent-skills) (MIT): React, Next.js, React Native, deploy e diretrizes de interface.
+
+Quando usar o Graphify e o Ponytail: skill `mapa-do-codigo`. Quando usar as da
+Vercel e o Taste: skill `convencoes`, arquivo `atomic-design/skills-de-fora.md`.
 
 Reinicie o Claude Code. Para atualizar:
 
@@ -61,10 +83,12 @@ claude plugin marketplace update veritas
 claude plugin update veritas@veritas
 ```
 
-### Cowork
+### Claude (web, desktop e Cowork)
 
-Baixe o `veritas.plugin` da [última release](https://github.com/Caiorhcp/veritas/releases/latest)
-e arraste para uma conversa.
+Em **Customize > Plugins > Add > Add marketplace**, cole `Caiorhcp/veritas` e
+instale o `veritas` (ou o `veritas-en`). Sem marketplace: baixe o `veritas.plugin`
+da [última release](https://github.com/Caiorhcp/veritas/releases/latest) e use
+**Add > Upload plugin**.
 
 ## Contribuir
 
@@ -99,7 +123,7 @@ lgpd-skills) estão em [`docs/FERRAMENTAS.md`](docs/FERRAMENTAS.md).
 
 ## Inspiração
 
-O módulo de design do [Veritas Pro](https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent) foi inspirado pelas skills de
+Os guias de design da skill `convencoes` foram inspirados pelas skills de
 design do [Taste Skill](https://github.com/Leonxlnx/taste-skill) (Leonxlnx,
 MIT) e pela `web-design-guidelines`, da Vercel
 ([vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)),

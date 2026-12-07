@@ -51,15 +51,22 @@ esta tabela:
 | `lgpd` | dado pessoal no código e no trabalho do agente, incidente, checagem no CI | sozinha |
 | `clickup` | pegar task pelo card, critérios de aceite, relatório de fechamento | sozinha |
 | `docs-oficiais` | consultar a doc oficial da lib na versão do projeto, auditar skill contra a doc | sozinha |
+| `convencoes` | regras do dia a dia por stack (Next.js, Vite, NestJS, Django, React Native, Python, Bun + Hono) e de design | sozinha |
+| `nextjs-blueprint` | criar, revisar ou migrar um app Next.js inteiro | sozinha |
+| `vite-api-blueprint` | SPA React com Vite e API Bun + Hono ou NestJS, do zero ou migração | sozinha |
+| `django-blueprint` | projeto Django de produção, do zero ou migração | sozinha |
+| `react-native-blueprint` | app React Native com Expo, do zero ou migração | sozinha |
+| `lgpd-auditoria` | auditoria LGPD do código inteiro: mapa de dados, direitos do titular, incidente | sozinha |
+| `stripe-assinaturas` | cobrança com Stripe: assinaturas, créditos, webhooks, Pix e boleto | sozinha |
+| `seo-local` | SEO local de negócio com uma ou várias unidades | sozinha |
+| `economia-de-tokens` | sessão lenta, cara ou esquecida: cortar os tokens do agente | sozinha |
 | `ajuda` | este menu | só por `/` |
 | `atualizar` | pegar a última versão | só por `/` |
 | `buscar-skills` | procurar skill pública no skills.sh | só por `/` |
 | `executar-tasks` | pegar o próximo card com a etiqueta `agente`, trabalhar e abrir o PR | só por `/` ou agendamento |
 | `ambiente` | conferir e ajustar as ferramentas da máquina (Veritas, Firecrawl, Headroom, claude-mem) ao padrão da casa | só por `/` |
 
-Convenções por stack (Next.js, Vite, NestJS, Django, React Native, Python, Bun + Hono) e de design: disponível no Veritas Pro — https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent
-
-Termine dizendo que as seis primeiras entram sozinhas quando o assunto aparece;
+Termine dizendo que as quinze primeiras entram sozinhas quando o assunto aparece;
 as cinco últimas só quando a pessoa chama (a `executar-tasks` também por
 tarefa agendada).
 

@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      EXPO_PUBLIC_API_URL: https://api.example.com
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test -- --ci
+      - run: npx expo-doctor
+      # Prova que o bundle JS compila sem toolchain nativa.
+      - run: npx expo export --platform android --output-dir dist
+
+  # só na main: build na nuvem para testadores internos, depois um update OTA no mesmo canal.
+  release-preview:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      # Binário novo só é necessário quando o fingerprint (runtime version) mudou;
+      # senão o update abaixo chega aos builds de preview que já existem.
+      - run: eas build --platform all --profile preview --non-interactive --no-wait
+      - run: eas update --channel preview --environment preview --message "${{ github.sha }}" --non-interactive

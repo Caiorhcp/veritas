@@ -1,0 +1,42 @@
+[project]
+name = "acme"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "django>=6.1,<6.2",
+    "django-environ>=0.14",
+    "django-htmx>=1.29",
+    "django-tasks-db>=0.13",
+    "djangorestframework>=3.18",
+    "gunicorn>=27",
+    "psycopg[binary]>=3.3",
+    "whitenoise>=6.12",
+]
+
+[project.optional-dependencies]
+s3 = ["django-storages[s3]>=1.14"]
+
+[dependency-groups]
+dev = ["factory-boy>=3.3", "pytest>=9", "pytest-django>=4.14", "ruff>=0.17"]
+e2e = ["pytest-playwright>=0.10"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["**/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+addopts = "-ra --strict-markers -m 'not e2e'"
+testpaths = ["tests"]
+filterwarnings = ["ignore:No directory at:UserWarning:django.core.handlers.base"]
+markers = ["e2e: browser tests (need the e2e group and `playwright install chromium`)"]

@@ -42,11 +42,12 @@ describe('detectStacks', () => {
 
 describe('resolveSkills', () => {
   test('só as gerais; init ganha projeto-existente', () => {
-    assert.deepEqual(resolveSkills(catalog, false), ['principios', 'lgpd']);
-    assert.deepEqual(resolveSkills(catalog, true), ['principios', 'lgpd', 'projeto-existente']);
+    assert.deepEqual(resolveSkills(catalog, false), ['principios', 'lgpd', 'convencoes']);
+    assert.deepEqual(resolveSkills(catalog, true), ['principios', 'lgpd', 'convencoes', 'projeto-existente']);
   });
-  test('o catálogo não traz convenções de stack nem de design (estão no Pro)', () => {
-    for (const s of ['vite', 'nextjs', 'django', 'python', 'atomic-design', 'cores']) assert.ok(!catalog.has(s), s);
+  test('convenções de stack e de design vêm numa skill só; blueprints e especialistas ficam no plugin', () => {
+    assert.ok(catalog.has('convencoes'));
+    for (const s of ['vite', 'nextjs', 'django', 'python', 'atomic-design', 'cores', 'nextjs-blueprint', 'lgpd-auditoria', 'stripe-assinaturas']) assert.ok(!catalog.has(s), s);
   });
   test('o catálogo não traz skills de processo', () => {
     for (const s of ['clickup', 'executar-tasks', 'ajuda', 'atualizar', 'ambiente', 'buscar-skills']) assert.ok(!catalog.has(s), s);
@@ -108,8 +109,9 @@ describe('terminal não interativo', () => {
     const r = run(['init', '--yes', '--lang', 'en'], d);
     assert.equal(r.status, 0, r.stderr);
     assert.ok(!existsSync(join(d, '.veritas/django')));
-    assert.match(r.stdout, /Veritas Pro, https:\/\/www\.agensi\.io\//);
+    assert.match(r.stdout, /Veritas plugin for Claude Code, https:\/\/github\.com\/Caiorhcp\/veritas/);
     assert.ok(existsSync(join(d, '.veritas/projeto-existente/SKILL.md')));
+    assert.ok(existsSync(join(d, '.veritas/convencoes/django/GUIDE.md')));
   });
   test('new --stack vite --no-install gera o template com o nome', () => {
     const d = tmp();
@@ -120,6 +122,7 @@ describe('terminal não interativo', () => {
     assert.ok(existsSync(join(app, '.gitignore')));
     assert.ok(existsSync(join(app, '.veritas/lgpd/SKILL.md')));
     assert.ok(!existsSync(join(app, '.veritas/vite')));
-    assert.match(r.stdout, /Veritas Pro/);
+    assert.match(r.stdout, /plugin do Veritas para Claude Code/);
+    assert.ok(existsSync(join(app, '.veritas/convencoes/vite/GUIDE.md')));
   });
 });

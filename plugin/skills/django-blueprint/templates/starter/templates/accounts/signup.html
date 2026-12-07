@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Create account · Acme{% endblock %}
+{% block content %}
+<div class="card mx-auto max-w-sm space-y-4">
+  <h1 class="text-xl font-semibold">Create account</h1>
+  <form method="post" class="space-y-3" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<p class="field-error" role="alert">{{ form.non_field_errors|join:" " }}</p>{% endif %}
+    {% include "components/molecules/_field.html" with field=form.email only %}
+    {% include "components/molecules/_field.html" with field=form.password only %}
+    {% include "components/atoms/_button.html" with label="Create account" only %}
+  </form>
+  <p class="text-sm">Have an account? <a class="link" href="{% url 'accounts:login' %}">Sign in</a></p>
+</div>
+{% endblock %}

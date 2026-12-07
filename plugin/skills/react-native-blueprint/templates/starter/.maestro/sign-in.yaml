@@ -1,0 +1,18 @@
+# Fluxo e2e do Maestro. Roda contra um build de development ou preview num simulador/emulador:
+#   maestro test .maestro/
+# Precisa de uma API acessível com este usuário de teste. Não foi executado no teste do blueprint.
+appId: com.acme.mobile.preview
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Welcome back"
+- tapOn:
+    id: "email"
+- inputText: "e2e@example.com"
+- tapOn:
+    id: "password"
+- inputText: "correct horse battery"
+- tapOn: "Sign in"
+- assertVisible: "Projects"
+- tapOn: "Sign out"
+- assertVisible: "Welcome back"

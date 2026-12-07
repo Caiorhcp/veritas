@@ -1,0 +1,24 @@
+{% comment %}
+Project row organism. Also the HTMX response of the archive action.
+Params: project (required); csrf_token (required: `only` drops it, and the forms need it).
+Usage:  {% include "components/organisms/_project_row.html" with project=p csrf_token=csrf_token only %}
+{% endcomment %}
+<li class="card flex items-center justify-between gap-3">
+  <div class="min-w-0">
+    <p class="truncate font-medium">{{ project.name }}</p>
+    <span class="badge{% if project.is_archived %} badge-muted{% endif %}">{{ project.get_status_display }}</span>
+  </div>
+  <div class="flex shrink-0 gap-2">
+    <form method="post" action="{% url 'projects:archive' project.pk %}"
+          hx-post="{% url 'projects:archive' project.pk %}" hx-target="closest li" hx-swap="outerHTML">
+      {% csrf_token %}
+      <button class="btn btn-ghost">{% if project.is_archived %}Restore{% else %}Archive{% endif %}</button>
+    </form>
+    <form method="post" action="{% url 'projects:delete' project.pk %}"
+          hx-post="{% url 'projects:delete' project.pk %}" hx-target="closest li" hx-swap="outerHTML"
+          hx-confirm="Delete {{ project.name }}?">
+      {% csrf_token %}
+      <button class="btn btn-danger" aria-label="Delete {{ project.name }}">Delete</button>
+    </form>
+  </div>
+</li>

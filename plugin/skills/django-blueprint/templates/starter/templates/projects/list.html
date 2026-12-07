@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Projects · Acme{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold">Projects</h1>
+{% partialdef project-section inline %}
+<section id="project-section" class="mt-6 space-y-6" aria-live="polite">
+  <form method="post" action="{% url 'projects:list' %}" class="card space-y-3" novalidate
+        hx-post="{% url 'projects:list' %}" hx-target="#project-section" hx-swap="outerHTML">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% include "components/molecules/_field.html" with field=form.name only %}
+    {% include "components/atoms/_button.html" with label="Add project" only %}
+  </form>
+  {% if projects %}
+    <ul class="space-y-2" role="list">
+      {% for project in projects %}
+        {% include "components/organisms/_project_row.html" with project=project csrf_token=csrf_token only %}
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-muted">No projects yet.</p>
+  {% endif %}
+</section>
+{% endpartialdef %}
+{% endblock %}

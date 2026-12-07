@@ -18,8 +18,10 @@ cpSync(here('../cli/conventions'), here('conventions'), { recursive: true });
 cpSync(here('../cli/templates'), here('templates'), { recursive: true });
 
 const conventions = new Set(readdirSync(here('conventions')));
+// Blueprints e especialistas montam ou auditam um projeto inteiro: são do plugin, não do painel do editor.
+const pluginOnly = new Set(['nextjs-blueprint', 'vite-api-blueprint', 'django-blueprint', 'react-native-blueprint', 'lgpd-auditoria', 'stripe-assinaturas', 'seo-local', 'economia-de-tokens']);
 const processSkills = readdirSync(plugin, { withFileTypes: true })
-  .filter((e) => e.isDirectory() && !conventions.has(e.name) && existsSync(`${plugin}/${e.name}/SKILL.md`))
+  .filter((e) => e.isDirectory() && !conventions.has(e.name) && !pluginOnly.has(e.name) && existsSync(`${plugin}/${e.name}/SKILL.md`))
   .map((e) => e.name);
 for (const s of processSkills) cpSync(`${plugin}/${s}`, here(`process/${s}`), { recursive: true });
 console.log(`process/: ${processSkills.join(', ')}\ntemplates/: ${readdirSync(here('templates')).join(', ')}`);

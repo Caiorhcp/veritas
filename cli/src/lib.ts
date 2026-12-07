@@ -7,8 +7,8 @@ export const CONVENTIONS_DIR = join(PKG_ROOT, 'conventions');
 export const TEMPLATES_DIR = join(PKG_ROOT, 'templates');
 export const VERSION: string = JSON.parse(readFileSync(join(PKG_ROOT, 'package.json'), 'utf8')).version;
 
-export const GENERAL = ['principios', 'lgpd'];
-export const PRO_URL = 'https://www.agensi.io/skills/veritas-pro-ship-production-apps-with-your-ai-agent';
+export const GENERAL = ['principios', 'lgpd', 'convencoes'];
+export const PLUGIN_URL = 'https://github.com/Caiorhcp/veritas';
 
 export interface Skill {
   name: string;
@@ -38,7 +38,7 @@ export function stackTemplates(dir = TEMPLATES_DIR): string[] {
 
 const readText = (p: string) => (existsSync(p) ? readFileSync(p, 'utf8') : '');
 
-/** Stacks do projeto em `dir`, na ordem de detecção (só para informar; as convenções delas estão no Pro). */
+/** Stacks do projeto em `dir`, na ordem de detecção (só para informar; as convenções de todas estão na skill convencoes). */
 export function detectStacks(dir: string): string[] {
   const found: string[] = [];
   const pkgText = readText(join(dir, 'package.json'));
@@ -59,7 +59,7 @@ export function detectStacks(dir: string): string[] {
   return found;
 }
 
-/** Skills gerais; projeto-existente no init. Convenções de stack e design estão no Veritas Pro. */
+/** Skills gerais (com as convenções por stack e de design); projeto-existente no init. */
 export function resolveSkills(catalog: Map<string, Skill>, existing: boolean): string[] {
   return [...GENERAL, ...(existing ? ['projeto-existente'] : [])].filter((s) => catalog.has(s));
 }
