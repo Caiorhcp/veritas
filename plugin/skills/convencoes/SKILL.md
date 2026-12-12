@@ -1,13 +1,13 @@
 ---
 name: convencoes
-description: Convenções do dia a dia por stack e regras de design, para código que já existe ou está sendo escrito - camadas, pastas, bibliotecas e proibições em Next.js, React + Vite, NestJS, Django e DRF, templates Django com HTMX e Alpine, React Native e Expo, Python (uv, ruff, pytest) e Bun + Hono; e design em qualquer front-end - atomic design, cores 60-30-10 e tokens, tipografia e espaçamento, direção de arte de página pública, revisão de design e responsividade. Use ao escrever, revisar ou ajustar uma tela, um componente, um endpoint ou um módulo. Para criar ou migrar um projeto inteiro, use o blueprint da stack.
+description: Convenções do dia a dia por stack e regras de design, para código que já existe ou está sendo escrito - camadas, pastas, bibliotecas e proibições em Next.js, React + Vite, NestJS, Django e DRF, templates Django com HTMX e Alpine, React Native e Expo, Python (uv, ruff, pytest) e Bun + Hono; e design em qualquer front-end - atomic design, cores 60-30-10 e tokens, tipografia e espaçamento, direção de arte de página pública, revisão de design, responsividade, movimento e microinterações, formulário em etapas e tela de login, e liquid glass. Use ao escrever, revisar ou ajustar uma tela, um componente, um endpoint ou um módulo. Para criar ou migrar um projeto inteiro, use o blueprint da stack.
 license: MIT
 metadata:
   escopo: convencoes
   stacks: [nextjs, vite, nestjs, django, react-native, python, bun-hono]
   upstream:
     - registry: interno
-  versao_verificada: "1.1"
+  versao_verificada: "1.2"
 ---
 
 # Convenções por stack e de design
@@ -40,6 +40,9 @@ Referências `veritas:<nome>` apontam para outras skills do Veritas
 | Página pública: landing, hero, imagem, animação | [direcao-de-arte](direcao-de-arte/GUIDE.md) |
 | Revisar a tela renderizada antes de entregar | [revisao-de-design](revisao-de-design/GUIDE.md) |
 | Layout do celular de 320px ao monitor largo | [responsividade](responsividade/GUIDE.md) |
+| Animação, microinteração, carregamento, leis de UX (Fitts, Hick, Doherty) | [movimento](movimento/GUIDE.md) |
+| Formulário de contato em etapas, envio por WhatsApp ou e-mail, tela de login | [formularios-e-login](formularios-e-login/GUIDE.md) |
+| Vidro translúcido (liquid glass) em barra, botão flutuante e folha | [liquid-glass](liquid-glass/GUIDE.md) |
 
 Numa tela nova, combine o guia da stack com `atomic-design`, `cores` e
 `tipografia-e-espacamento`, e termine com `revisao-de-design`.

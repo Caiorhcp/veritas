@@ -130,7 +130,7 @@ cinco jeitos defensáveis e usar o que o time escolheu.
 | `lgpd` | código com dado pessoal (CPF, saúde, contato, financeiro), log, exportação, integração com terceiro, dado exposto. Também impede que dado real vá para card, PR, prompt ou máquina de dev |
 | `clickup` | pegar uma task pelo card, critérios de aceite, relatório de fechamento |
 | `docs-oficiais` | dúvida de API de uma lib, erro de função removida, upgrade de versão |
-| `convencoes` | tela, componente, endpoint ou módulo em Next.js, Vite, NestJS, Django, React Native, Python ou Bun + Hono; cores, tipografia, responsividade e revisão de design |
+| `convencoes` | tela, componente, endpoint ou módulo em Next.js, Vite, NestJS, Django, React Native, Python ou Bun + Hono; cores, tipografia, responsividade, revisão de design, movimento, formulário e login, liquid glass |
 | `nextjs-blueprint` | projeto Next.js inteiro: do zero, endurecer para produção, design system, decisão de arquitetura ou migração |
 | `vite-api-blueprint` | projeto React + Vite com API Bun + Hono ou NestJS inteiro: do zero, endurecer para produção, design system, decisão de arquitetura ou migração |
 | `django-blueprint` | projeto Django inteiro: do zero, endurecer para produção, design system, decisão de arquitetura ou migração |

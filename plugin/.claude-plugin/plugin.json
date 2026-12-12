@@ -1,7 +1,7 @@
 {
   "name": "veritas",
   "displayName": "Veritas",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Engenharia para agentes de código, em português e grátis: princípios, LGPD, projeto existente, mapa do código, docs oficiais, convenções por stack e de design, blueprints de projeto inteiro (Next.js, Vite + API, Django, React Native) e módulos de especialista (auditoria LGPD, Stripe, SEO local, economia de tokens). Instala junto Ponytail, Graphify, Taste, as skills do Matt Pocock e as da Vercel.",
   "author": {
     "name": "Caio Gonçalves",
